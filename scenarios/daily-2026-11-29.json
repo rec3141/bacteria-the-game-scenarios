@@ -1,0 +1,241 @@
+{
+  "actions": {
+    "enzyme0": {
+      "label": "Chitobiase",
+      "color": "#3fa9c9",
+      "weight": 7
+    },
+    "enzyme1": {
+      "label": "Collagenase",
+      "color": "#d1773f",
+      "weight": 6
+    },
+    "enzyme2": {
+      "label": "Amylase",
+      "color": "#cfcf5a",
+      "weight": 2
+    },
+    "chemotaxis": {
+      "label": "Gut-plume taxis",
+      "color": "#8ad6e0",
+      "weight": 7
+    },
+    "antibiotic": {
+      "label": "Bacteriocin burst",
+      "color": "#c23b3b",
+      "weight": 4
+    },
+    "eps": {
+      "label": "Biofilm slime",
+      "color": "#7a9e5f",
+      "weight": 5
+    },
+    "crispr": {
+      "label": "CRISPR immunity",
+      "color": "#b48be0",
+      "weight": 3
+    },
+    "twitching": {
+      "label": "Pilus twitching",
+      "color": "#e0a23b",
+      "weight": 4
+    }
+  },
+  "column": {
+    "enabled": true,
+    "layers": [
+      {
+        "depth": 0,
+        "tempC": 9,
+        "salinity": 33,
+        "light": 0.5,
+        "nutrient": 0.5
+      },
+      {
+        "depth": 300,
+        "tempC": 6,
+        "salinity": 34,
+        "light": 0.05,
+        "nutrient": 0.9
+      },
+      {
+        "depth": 700,
+        "tempC": 4,
+        "salinity": 34.5,
+        "light": 0,
+        "nutrient": 1
+      }
+    ],
+    "thermocline": {
+      "depth": 300,
+      "sharpness": 0.6
+    }
+  },
+  "env": {
+    "diel.tempBase": 5,
+    "diel.tempAmp": 1.5,
+    "diel.foodFloor": 0.55,
+    "diel.q10": 2.2,
+    "diel.q10RefC": 8,
+    "diel.waterNight.0": 2,
+    "diel.waterNight.1": 6,
+    "diel.waterNight.2": 14,
+    "diel.waterDay.0": 10,
+    "diel.waterDay.1": 32,
+    "diel.waterDay.2": 42,
+    "day.latitude": 24,
+    "day.dayOfYear": 266,
+    "day.lengthSec": 260,
+    "substrate.count": 110,
+    "substrate.sizeMin": 36,
+    "substrate.sizeMax": 220,
+    "substrate.sizeExp": 1.3,
+    "substrate.lifeMin": 60,
+    "substrate.lifeMax": 150,
+    "substrate.dissolveTime": 6,
+    "substrate.driftMin": 14,
+    "substrate.driftMax": 34,
+    "substrate.minPerRes": 3,
+    "substrate.bloomEvery": 0.3,
+    "enzyme.maxRadius": 30,
+    "enzyme.life": 6,
+    "cell.chemoRange0": 420,
+    "cell.chemoRangePer": 180,
+    "cell.chemoBias": 1.2,
+    "cell.uptake": 17,
+    "cell.swimCost": 1.4,
+    "respirationBase": 1.1,
+    "predator.count": 6,
+    "predator.senseRange": 220,
+    "predator.chaseSpeed": 55,
+    "predator.metabolism": 12,
+    "phage.greenCount": 26,
+    "phage.goldCount": 5,
+    "phage.latent.0": 7,
+    "phage.latent.1": 11,
+    "phage.burst.0": 6,
+    "phage.burst.1": 12,
+    "phage.adsorbBase": 0.35,
+    "eps.threatRange": 120,
+    "eps.cooldown.0": 8,
+    "eps.cooldown.1": 13
+  },
+  "meta": {
+    "title": "Squid Beak Fall: The First Chitin Hour at Depth",
+    "date": "2026-11-29",
+    "lesson": "A jumbo squid carcass sinks into the Gulf of California's oxygen-depleted mesopelagic. Within hours, copiotrophic Vibrio and Pseudoalteromonas lineages home in on the leaking plume of dissolved organic matter streaming off the beak and mantle. Chitin in the beak and pen is a tough, nitrogen-rich polymer that only specialist chitinases can crack, so chemotaxis toward the plume and a chitin-digesting enzyme are the keys to exploiting this short-lived bonanza before it's stripped bare and before phages - amplified by the sudden density of susceptible cells - crash the bloom. This models a real carbon-flux pathway: large carcass falls deliver patchy, rich pulses of organic matter to the deep sea, and the bacteria that find them first fastest, win biggest.",
+    "citation": "De La Rocha et al. and Vibrio/Pseudoalteromonas succession studies on squid falls, Gulf of California mesopelagic",
+    "difficulty": "hard",
+    "realWorldBasis": "Jumbo squid (Dosidicus gigas) carcass falls in the Gulf of California mesopelagic zone, ~700m depth"
+  },
+  "organisms": {
+    "cells": [
+      {
+        "id": "vibrio_founder",
+        "label": "Vibrio sp. (chitin specialist)",
+        "color": "#3fa9c9",
+        "genome": {
+          "enzLvl": [
+            2,
+            2,
+            1
+          ],
+          "chemoLevel": 2,
+          "antibiotic": 0,
+          "eps": 1,
+          "crispr": false,
+          "twitching": true
+        },
+        "immigrateWeight": 7
+      },
+      {
+        "id": "pseudoalt_rival",
+        "label": "Pseudoalteromonas sp. (protease specialist)",
+        "color": "#d1773f",
+        "genome": {
+          "enzLvl": [
+            1,
+            3,
+            1
+          ],
+          "chemoLevel": 1,
+          "antibiotic": 2,
+          "eps": 1,
+          "crispr": false,
+          "twitching": false
+        },
+        "immigrateWeight": 5
+      }
+    ]
+  },
+  "particles": {
+    "beak_fragment": {
+      "label": "Chitin beak fragment",
+      "mix": [
+        0.75,
+        0.15,
+        0.1
+      ],
+      "shape": "shard",
+      "weight": 7
+    },
+    "mantle_tissue": {
+      "label": "Mantle protein shred",
+      "mix": [
+        0.1,
+        0.8,
+        0.1
+      ],
+      "shape": "aggregate",
+      "weight": 6
+    },
+    "pen_cartilage": {
+      "label": "Pen cartilage sliver",
+      "mix": [
+        0.55,
+        0.3,
+        0.15
+      ],
+      "shape": "shard",
+      "weight": 4
+    }
+  },
+  "resources": [
+    {
+      "index": 0,
+      "label": "Chitin (beak/pen)",
+      "enzymeLabel": "Chitobiase",
+      "color": "#3fa9c9"
+    },
+    {
+      "index": 1,
+      "label": "Muscle protein",
+      "enzymeLabel": "Collagenase",
+      "color": "#d1773f"
+    },
+    {
+      "index": 2,
+      "label": "Residual glycogen",
+      "enzymeLabel": "Amylase",
+      "color": "#cfcf5a"
+    }
+  ],
+  "schema": "bacteria-scenario",
+  "terrain": [
+    {
+      "at": "bottom",
+      "thickness": 60,
+      "color": "#2b241c",
+      "label": "Soft mesopelagic ooze",
+      "roughness": 0.3,
+      "porosity": 0.2,
+      "poreSize": 20,
+      "featureSize": 300,
+      "spires": 0,
+      "spireHeight": 0,
+      "spireWidth": 10,
+      "warp": 0.1
+    }
+  ],
+  "version": 1
+}
