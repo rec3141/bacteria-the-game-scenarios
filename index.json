@@ -1052,6 +1052,14 @@
       "file": "scenarios/daily-2026-11-29.json"
     },
     {
+      "id": "daily-2026-12-01",
+      "title": "Slick on the Shelf: Oil-Eaters Meet the Sulfide Seam",
+      "date": "2026-12-01",
+      "difficulty": "hard",
+      "realWorldBasis": "Gulf of Mexico continental slope: Deepwater Horizon-area oil slick overlapping a natural cold-seep sulfide plume, ~150-300m",
+      "file": "scenarios/daily-2026-12-01.json"
+    },
+    {
       "id": "deepwater-horizon",
       "title": "Deepwater Horizon: the oil-eaters",
       "date": "2026-07-18",
