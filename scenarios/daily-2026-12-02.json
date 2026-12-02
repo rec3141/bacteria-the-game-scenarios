@@ -1,0 +1,258 @@
+{
+  "meta": {
+    "title": "Noctiluca's Pantry: Pink Tide Grazers on the Mumbai Shelf",
+    "date": "2026-12-02",
+    "lesson": "Every winter the Arabian Sea off Mumbai turns salmon-pink with Noctiluca scintillans, a giant heterotrophic dinoflagellate that does not photosynthesize but instead gulps whole diatoms and swarms of bacteria, then stores their pigment. The bloom forms where upwelled nutrients meet a shallow, well-lit shelf: diatoms bloom first, bacteria graze the diatom exudate and the dead frustules, and Noctiluca itself (modeled here as an oversized, voracious protist grazer) eats both. Because Noctiluca has no real predators and excretes ammonia as waste, the bloom often ends not in starvation but in its own self-inflicted hypoxia, as bacterial respiration of all that dead biomass drains the water of oxygen. This level asks you to survive as a diatom-exudate-feeding bacterium while an unusually dense, unusually hungry grazer population patrols a shallow, warm, nutrient-rich shelf.",
+    "citation": "Padmakumar et al. 2012, Noctiluca scintillans bloom dynamics, Arabian Sea shelf, Marine Biology Research",
+    "difficulty": "hard",
+    "realWorldBasis": "Winter Noctiluca scintillans 'pink tide' blooms over the Mumbai/west Indian continental shelf, Arabian Sea"
+  },
+  "env": {
+    "day.lengthSec": 260,
+    "day.latitude": 19,
+    "day.dayOfYear": 355,
+    "diel.tempBase": 26,
+    "diel.tempAmp": 2.5,
+    "diel.foodFloor": 0.45,
+    "diel.grazeNight": 1.5,
+    "diel.q10": 2.2,
+    "diel.waterDay.0": 60,
+    "diel.waterDay.1": 42,
+    "diel.waterDay.2": 46,
+    "diel.waterNight.0": 10,
+    "diel.waterNight.1": 6,
+    "diel.waterNight.2": 14,
+    "substrate.count": 95,
+    "substrate.sizeMin": 28,
+    "substrate.sizeMax": 180,
+    "substrate.lifeMin": 90,
+    "substrate.lifeMax": 220,
+    "substrate.minPerRes": 3,
+    "predator.count": 9,
+    "predator.radius": 40,
+    "predator.wanderSpeed": 30,
+    "predator.chaseSpeed": 55,
+    "predator.senseRange": 210,
+    "predator.startEnergy": 140,
+    "predator.mealEnergy": 70,
+    "predator.metabolism": 12,
+    "predator.maxEnergy": 520,
+    "predator.reproEnergy": 300,
+    "predator.reproCooldown": 9,
+    "predator.minCount": 5,
+    "predator.immigratePerPrey": 0.06,
+    "predator.immigrateMax": 18,
+    "cell.startEnergy": 100,
+    "cell.divideThreshold": 165,
+    "cell.uptake": 15,
+    "cell.swimCost": 1.3,
+    "cell.cystBelow": 16,
+    "respirationBase": 1
+  },
+  "resources": [
+    {
+      "index": 0,
+      "label": "Diatom Exudate Droplets",
+      "enzymeLabel": "Lipase",
+      "color": "#d98c3f"
+    },
+    {
+      "index": 1,
+      "label": "Dead Frustule Protein",
+      "enzymeLabel": "Protease",
+      "color": "#c75b8f"
+    },
+    {
+      "index": 2,
+      "label": "Diatom Mucilage Carbohydrate",
+      "enzymeLabel": "Glycosidase",
+      "color": "#4fae7a"
+    }
+  ],
+  "particles": {
+    "exudate": {
+      "label": "Lipid Exudate Droplet",
+      "mix": [
+        6,
+        1,
+        1
+      ],
+      "shape": "ellipse",
+      "squash": 0.6,
+      "weight": 5
+    },
+    "frustule": {
+      "label": "Diatom Frustule Fragment",
+      "mix": [
+        1,
+        5,
+        2
+      ],
+      "shape": "shard",
+      "weight": 4
+    },
+    "mucilage": {
+      "label": "Mucilage Clump",
+      "mix": [
+        1,
+        1,
+        5
+      ],
+      "shape": "aggregate",
+      "weight": 5
+    }
+  },
+  "actions": {
+    "enzyme0": {
+      "label": "Lipase",
+      "color": "#d98c3f",
+      "weight": 6
+    },
+    "enzyme1": {
+      "label": "Protease",
+      "color": "#c75b8f",
+      "weight": 4
+    },
+    "enzyme2": {
+      "label": "Glycosidase",
+      "color": "#4fae7a",
+      "weight": 6
+    },
+    "chemotaxis": {
+      "label": "Exudate Taxis",
+      "color": "#ffd27f",
+      "weight": 6
+    },
+    "antibiotic": {
+      "label": "Ammonia Shock",
+      "color": "#8fd1ff",
+      "weight": 3
+    },
+    "eps": {
+      "label": "Mucus Shield",
+      "color": "#e5e5e5",
+      "weight": 5
+    },
+    "crispr": {
+      "label": "CRISPR",
+      "weight": 3
+    },
+    "twitching": {
+      "label": "Twitching",
+      "weight": 2
+    }
+  },
+  "organisms": {
+    "cells": [
+      {
+        "id": "founder",
+        "label": "Shelf Copiotroph",
+        "color": "#e0a15c",
+        "genome": {
+          "enzLvl": [
+            2,
+            1,
+            2
+          ],
+          "chemoLevel": 2,
+          "antibiotic": 1,
+          "eps": 2,
+          "crispr": false,
+          "twitching": false
+        },
+        "immigrateWeight": 6
+      },
+      {
+        "id": "rival",
+        "label": "Mucilage Specialist",
+        "color": "#6fae8f",
+        "genome": {
+          "enzLvl": [
+            1,
+            1,
+            3
+          ],
+          "chemoLevel": 1,
+          "antibiotic": 0,
+          "eps": 1,
+          "crispr": false,
+          "twitching": false
+        },
+        "immigrateWeight": 3
+      }
+    ],
+    "diatoms": [
+      {
+        "id": "shelfdiatom",
+        "label": "Upwelling Diatom",
+        "color": "#bfa84a",
+        "form": "centric",
+        "sizeUm": 45,
+        "chain": 4,
+        "count": 70
+      },
+      {
+        "id": "pennatefouler",
+        "label": "Sediment Pennate",
+        "color": "#8fae6f",
+        "form": "pennate",
+        "sizeUm": 30,
+        "chain": 2,
+        "count": 25
+      }
+    ]
+  },
+  "terrain": [
+    {
+      "at": "bottom",
+      "thickness": 110,
+      "color": "#6b5a40",
+      "label": "Shelf Mud",
+      "roughness": 0.4,
+      "porosity": 0.35,
+      "poreSize": 40,
+      "featureSize": 300,
+      "spires": 0,
+      "warp": 0.1
+    }
+  ],
+  "column": {
+    "enabled": true,
+    "layers": [
+      {
+        "depth": 0,
+        "tempC": 27,
+        "salinity": 35,
+        "light": 1,
+        "nutrient": 0.6
+      },
+      {
+        "depth": 15,
+        "tempC": 26,
+        "salinity": 35.2,
+        "light": 0.7,
+        "nutrient": 0.75
+      },
+      {
+        "depth": 35,
+        "tempC": 24,
+        "salinity": 35.5,
+        "light": 0.3,
+        "nutrient": 0.9
+      },
+      {
+        "depth": 55,
+        "tempC": 22,
+        "salinity": 35.8,
+        "light": 0.1,
+        "nutrient": 1
+      }
+    ],
+    "thermocline": {
+      "depth": 30,
+      "sharpness": 0.5
+    }
+  },
+  "schema": "bacteria-scenario",
+  "version": 1
+}
