@@ -1,0 +1,230 @@
+{
+  "meta": {
+    "title": "Snow Blossom: Nitrogen-Fixing Trichodesmium in a Coral Sea Slick",
+    "date": "2026-12-03",
+    "lesson": "Trichodesmium is a filamentous, buoyant marine cyanobacterium that forms vast rust-red 'sea sawdust' surface slicks in warm, nutrient-poor tropical seas. Unlike most cyanobacteria it can both photosynthesize and fix atmospheric nitrogen gas directly, even though the two biochemistries normally poison each other, by running them at different times and in specialized cells. This free nitrogen is what lets an otherwise starved patch of ocean suddenly bloom. The slick is calm, warm, and blazingly lit - a feast for anything that can use the nitrogen it leaks, but a trap for the bloom itself once it runs out of phosphorus or iron and begins to senesce and sink, carbon and all.",
+    "citation": "Capone et al. 1997, Science; Westberry & Siegel 2006 on Trichodesmium remote sensing",
+    "difficulty": "normal",
+    "realWorldBasis": "Trichodesmium surface blooms ('sea sawdust') in the Coral Sea and tropical oligotrophic gyres"
+  },
+  "env": {
+    "day.lengthSec": 260,
+    "day.latitude": -16,
+    "day.dayOfYear": 350,
+    "diel.tempBase": 28,
+    "diel.tempAmp": 3,
+    "diel.foodFloor": 0.25,
+    "diel.q10": 2.2,
+    "diel.waterDay.0": 40,
+    "diel.waterDay.1": 110,
+    "diel.waterDay.2": 70,
+    "diel.waterNight.0": 3,
+    "diel.waterNight.1": 14,
+    "diel.waterNight.2": 18,
+    "diel.goldTint": 0.25,
+    "diel.lightGamma": 1.4,
+    "substrate.count": 80,
+    "substrate.sizeMin": 26,
+    "substrate.sizeMax": 160,
+    "substrate.lifeMin": 70,
+    "substrate.lifeMax": 160,
+    "substrate.driftMin": 4,
+    "substrate.driftMax": 10,
+    "substrate.bloomEvery": 0.35,
+    "cell.chemoRange0": 360,
+    "cell.chemoBias": 1.1,
+    "cell.swimCost": 0.9,
+    "respirationBase": 0.75,
+    "predator.count": 3,
+    "predator.senseRange": 140,
+    "predator.wanderSpeed": 18,
+    "phage.greenCount": 14,
+    "phage.goldCount": 4,
+    "column.photoRate": 10
+  },
+  "resources": [
+    {
+      "index": 0,
+      "label": "Lipid exudate",
+      "enzymeLabel": "Lipase",
+      "color": "#d98c3d"
+    },
+    {
+      "index": 1,
+      "label": "Filament protein debris",
+      "enzymeLabel": "Protease",
+      "color": "#c0392b"
+    },
+    {
+      "index": 2,
+      "label": "Mucilage carbohydrate",
+      "enzymeLabel": "Glycanase",
+      "color": "#e8b84b"
+    }
+  ],
+  "particles": {
+    "slickFloc": {
+      "label": "Trichodesmium floc",
+      "mix": [
+        0.2,
+        0.2,
+        0.6
+      ],
+      "shape": "aggregate",
+      "weight": 6
+    },
+    "deadFilament": {
+      "label": "Senescent filament",
+      "mix": [
+        0.1,
+        0.6,
+        0.3
+      ],
+      "shape": "shard",
+      "weight": 4
+    },
+    "mucusBall": {
+      "label": "Mucilage ball",
+      "mix": [
+        0.15,
+        0.15,
+        0.7
+      ],
+      "shape": "ellipse",
+      "squash": 0.7,
+      "weight": 3
+    }
+  },
+  "actions": {
+    "enzyme0": {
+      "label": "Lipase",
+      "color": "#d98c3d",
+      "weight": 3
+    },
+    "enzyme1": {
+      "label": "Protease",
+      "color": "#c0392b",
+      "weight": 3
+    },
+    "enzyme2": {
+      "label": "Glycanase",
+      "color": "#e8b84b",
+      "weight": 6
+    },
+    "chemotaxis": {
+      "label": "Nitrogen-seeking taxis",
+      "color": "#2ecc71",
+      "weight": 5
+    },
+    "eps": {
+      "label": "Mucilage sheath",
+      "color": "#f1c40f",
+      "weight": 4
+    },
+    "antibiotic": {
+      "label": "Allelopathic toxin",
+      "color": "#8e44ad",
+      "weight": 2
+    },
+    "crispr": {
+      "label": "Phage resistance",
+      "color": "#3498db",
+      "weight": 2
+    },
+    "twitching": {
+      "label": "Filament gliding",
+      "color": "#16a085",
+      "weight": 1
+    }
+  },
+  "organisms": {
+    "cells": [
+      {
+        "id": "sea_sawdust_grazer",
+        "label": "Opportunistic heterotroph",
+        "color": "#e67e22",
+        "genome": {
+          "enzLvl": [
+            1,
+            1,
+            3
+          ],
+          "chemoLevel": 2,
+          "antibiotic": 0,
+          "eps": 1,
+          "crispr": false,
+          "twitching": false
+        },
+        "immigrateWeight": 6
+      },
+      {
+        "id": "copiotroph_scavenger",
+        "label": "Fast-swarming copiotroph",
+        "color": "#d35400",
+        "genome": {
+          "enzLvl": [
+            1,
+            2,
+            2
+          ],
+          "chemoLevel": 3,
+          "antibiotic": 1,
+          "eps": 0,
+          "crispr": false,
+          "twitching": true
+        },
+        "immigrateWeight": 3
+      }
+    ],
+    "diatoms": [
+      {
+        "id": "trichodesmium_filament",
+        "label": "Trichodesmium colony",
+        "color": "#b5651d",
+        "form": "pennate",
+        "sizeUm": 60,
+        "chain": 10,
+        "count": 70
+      }
+    ]
+  },
+  "column": {
+    "enabled": true,
+    "layers": [
+      {
+        "depth": 0,
+        "tempC": 29,
+        "salinity": 35,
+        "light": 1,
+        "nutrient": 0.15
+      },
+      {
+        "depth": 5,
+        "tempC": 28.5,
+        "salinity": 35,
+        "light": 0.9,
+        "nutrient": 0.2
+      },
+      {
+        "depth": 15,
+        "tempC": 27,
+        "salinity": 35.2,
+        "light": 0.6,
+        "nutrient": 0.35
+      },
+      {
+        "depth": 30,
+        "tempC": 24,
+        "salinity": 35.4,
+        "light": 0.25,
+        "nutrient": 0.55
+      }
+    ],
+    "thermocline": {
+      "depth": 20,
+      "sharpness": 0.5
+    }
+  },
+  "schema": "bacteria-scenario",
+  "version": 1
+}

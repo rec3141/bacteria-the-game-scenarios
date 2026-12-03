@@ -1068,6 +1068,14 @@
       "file": "scenarios/daily-2026-12-02.json"
     },
     {
+      "id": "daily-2026-12-03",
+      "title": "Snow Blossom: Nitrogen-Fixing Trichodesmium in a Coral Sea Slick",
+      "date": "2026-12-03",
+      "difficulty": "normal",
+      "realWorldBasis": "Trichodesmium surface blooms ('sea sawdust') in the Coral Sea and tropical oligotrophic gyres",
+      "file": "scenarios/daily-2026-12-03.json"
+    },
+    {
       "id": "deepwater-horizon",
       "title": "Deepwater Horizon: the oil-eaters",
       "date": "2026-07-18",
