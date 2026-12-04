@@ -1,0 +1,271 @@
+{
+  "meta": {
+    "title": "Gut Check: Vibrio fischeri Finds the Bobtail Squid",
+    "date": "2026-12-04",
+    "lesson": "Hawaiian bobtail squid (Euprymna scolopes) hatch with a sterile light organ and must capture their one symbiont, Vibrio fischeri, from thousands of competing seawater bacteria within hours of hatching. The squid's mucus flushes everything else out; only cells that can swim fast, sense the mucus's chitin/sugar plume, and crowd into narrow ciliated pores at the organ's surface get to colonize. Once inside, the crowded founder population quorum-senses and switches on bioluminescence, which the squid uses at night to erase its silhouette-shadow (counter-illumination) from hunting predators below. This level puts you in that overnight race: chemotax hard toward the pore plume, out-swim and out-divide rival strains, and survive the nightly predator-sensing squeeze, all while the light organ's crypt pores (porous terrain up top) are the only shelter from grazers.",
+    "citation": "McFall-Ngai & Ruby, Annu Rev Microbiol (1991-2000s); Nyholm & McFall-Ngai, Nat Rev Microbiol 2004",
+    "difficulty": "hard",
+    "realWorldBasis": "Hawaiian bobtail squid light-organ symbiosis with Vibrio fischeri, Kaneohe Bay, Hawaii"
+  },
+  "env": {
+    "day.lengthSec": 200,
+    "day.latitude": 21,
+    "day.dayOfYear": 200,
+    "day.startHour": 20,
+    "diel.tempBase": 25,
+    "diel.tempAmp": 2,
+    "diel.foodFloor": 0.5,
+    "diel.q10": 2.2,
+    "diel.waterNight.0": 1,
+    "diel.waterNight.1": 4,
+    "diel.waterNight.2": 10,
+    "diel.waterDay.0": 10,
+    "diel.waterDay.1": 40,
+    "diel.waterDay.2": 46,
+    "diel.lightGamma": 2.4,
+    "cell.chemoRange0": 420,
+    "cell.chemoRangePer": 190,
+    "cell.chemoBias": 1.3,
+    "cell.thrust": 28000,
+    "cell.dragRate": 55,
+    "cell.maxSpeed": 320,
+    "cell.swimCost": 1.4,
+    "cell.divideThreshold": 150,
+    "cell.startEnergy": 100,
+    "cell.invulnTime": 1.6,
+    "cell.runMin": 1.2,
+    "cell.runMax": 2.6,
+    "respirationBase": 1.1,
+    "substrate.count": 95,
+    "substrate.sizeMin": 26,
+    "substrate.sizeMax": 150,
+    "substrate.lifeMin": 70,
+    "substrate.lifeMax": 160,
+    "substrate.driftMin": 14,
+    "substrate.driftMax": 30,
+    "predator.count": 6,
+    "predator.senseRange": 230,
+    "predator.wanderSpeed": 30,
+    "predator.chaseSpeed": 55,
+    "predator.metabolism": 12,
+    "phage.greenCount": 10,
+    "phage.goldCount": 3,
+    "eps.threatRange": 120,
+    "column.chemRate": 3
+  },
+  "resources": [
+    {
+      "index": 0,
+      "label": "Mucus Lipid Droplets",
+      "enzymeLabel": "Lipase (mucus fat)",
+      "color": "#d8c37a"
+    },
+    {
+      "index": 1,
+      "label": "Chitin-Peptide Flakes",
+      "enzymeLabel": "Chitinase/Protease",
+      "color": "#9fd3c7"
+    },
+    {
+      "index": 2,
+      "label": "Mucus Glycogen Clumps",
+      "enzymeLabel": "Amylase (mucus sugar)",
+      "color": "#e8e0b0"
+    }
+  ],
+  "particles": {
+    "mucusFlake": {
+      "label": "Mucus Secretion Flake",
+      "mix": [
+        2,
+        5,
+        3
+      ],
+      "shape": "aggregate",
+      "weight": 6
+    },
+    "chitinShard": {
+      "label": "Chitin Fragment",
+      "mix": [
+        0,
+        6,
+        1
+      ],
+      "shape": "shard",
+      "weight": 4
+    },
+    "sugarClump": {
+      "label": "Sugary Mucus Clump",
+      "mix": [
+        1,
+        1,
+        5
+      ],
+      "shape": "ellipse",
+      "squash": 0.6,
+      "weight": 3
+    }
+  },
+  "actions": {
+    "enzyme0": {
+      "label": "Lipase",
+      "color": "#d8c37a",
+      "weight": 4
+    },
+    "enzyme1": {
+      "label": "Chitinase",
+      "color": "#7fc9b8",
+      "weight": 7
+    },
+    "enzyme2": {
+      "label": "Amylase",
+      "color": "#ece39a",
+      "weight": 5
+    },
+    "chemotaxis": {
+      "label": "Pore-Plume Taxis",
+      "color": "#66e0ff",
+      "weight": 9
+    },
+    "antibiotic": {
+      "label": "Bacteriocin Volley",
+      "color": "#ff6688",
+      "weight": 4
+    },
+    "eps": {
+      "label": "Biofilm Mat",
+      "color": "#c8ffe0",
+      "weight": 5
+    },
+    "crispr": {
+      "label": "Phage Immunity",
+      "color": "#b39dff",
+      "weight": 3
+    },
+    "twitching": {
+      "label": "Pilus Crawl into Crypt",
+      "color": "#ffd27f",
+      "weight": 6
+    }
+  },
+  "organisms": {
+    "cells": [
+      {
+        "id": "vfischeri",
+        "label": "Vibrio fischeri (symbiont strain)",
+        "color": "#5de0ff",
+        "genome": {
+          "enzLvl": [
+            1,
+            3,
+            2
+          ],
+          "chemoLevel": 3,
+          "antibiotic": 1,
+          "eps": 2,
+          "crispr": false,
+          "twitching": true
+        },
+        "immigrateWeight": 7
+      },
+      {
+        "id": "rivalvibrio",
+        "label": "Non-symbiotic Vibrio competitor",
+        "color": "#999999",
+        "genome": {
+          "enzLvl": [
+            1,
+            2,
+            2
+          ],
+          "chemoLevel": 1,
+          "antibiotic": 0,
+          "eps": 1,
+          "crispr": false,
+          "twitching": false
+        },
+        "immigrateWeight": 5
+      },
+      {
+        "id": "pseudoalt",
+        "label": "Pseudoalteromonas scavenger",
+        "color": "#c08552",
+        "genome": {
+          "enzLvl": [
+            2,
+            1,
+            1
+          ],
+          "chemoLevel": 1,
+          "antibiotic": 1,
+          "eps": 0,
+          "crispr": false,
+          "twitching": false
+        },
+        "immigrateWeight": 3
+      }
+    ]
+  },
+  "terrain": [
+    {
+      "at": "top",
+      "thickness": 160,
+      "color": "#e8d9c3",
+      "label": "Light Organ Crypt Epithelium",
+      "roughness": 0.6,
+      "porosity": 0.45,
+      "poreSize": 22,
+      "featureSize": 140,
+      "spires": 0.15,
+      "spireHeight": 90,
+      "spireWidth": 40,
+      "warp": 0.7
+    },
+    {
+      "at": "bottom",
+      "thickness": 60,
+      "color": "#3a3f52",
+      "label": "Ejected Mucus Cloud (open water)",
+      "roughness": 0.2,
+      "porosity": 0.1,
+      "poreSize": 10,
+      "featureSize": 300,
+      "spires": 0,
+      "spireHeight": 0,
+      "spireWidth": 10,
+      "warp": 0.1
+    }
+  ],
+  "column": {
+    "enabled": true,
+    "layers": [
+      {
+        "depth": 0,
+        "tempC": 25,
+        "salinity": 35,
+        "light": 0.05,
+        "nutrient": 0.9
+      },
+      {
+        "depth": 0.5,
+        "tempC": 25,
+        "salinity": 35,
+        "light": 0.02,
+        "nutrient": 0.6
+      },
+      {
+        "depth": 1,
+        "tempC": 24,
+        "salinity": 35,
+        "light": 0,
+        "nutrient": 0.3
+      }
+    ],
+    "thermocline": {
+      "depth": 0.7,
+      "sharpness": 0.2
+    }
+  },
+  "schema": "bacteria-scenario",
+  "version": 1
+}

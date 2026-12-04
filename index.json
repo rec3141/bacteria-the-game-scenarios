@@ -1076,6 +1076,14 @@
       "file": "scenarios/daily-2026-12-03.json"
     },
     {
+      "id": "daily-2026-12-04",
+      "title": "Gut Check: Vibrio fischeri Finds the Bobtail Squid",
+      "date": "2026-12-04",
+      "difficulty": "hard",
+      "realWorldBasis": "Hawaiian bobtail squid light-organ symbiosis with Vibrio fischeri, Kaneohe Bay, Hawaii",
+      "file": "scenarios/daily-2026-12-04.json"
+    },
+    {
       "id": "deepwater-horizon",
       "title": "Deepwater Horizon: the oil-eaters",
       "date": "2026-07-18",
