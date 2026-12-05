@@ -1084,6 +1084,14 @@
       "file": "scenarios/daily-2026-12-04.json"
     },
     {
+      "id": "daily-2026-12-05",
+      "title": "Pumice Raft: Rafting Microbes After the Hunga Tonga Eruption",
+      "date": "2026-12-05",
+      "difficulty": "hard",
+      "realWorldBasis": "2022 Hunga Tonga-Hunga Ha'apai eruption pumice raft, South Pacific surface waters",
+      "file": "scenarios/daily-2026-12-05.json"
+    },
+    {
       "id": "deepwater-horizon",
       "title": "Deepwater Horizon: the oil-eaters",
       "date": "2026-07-18",

@@ -1,0 +1,245 @@
+{
+  "meta": {
+    "title": "Pumice Raft: Rafting Microbes After the Hunga Tonga Eruption",
+    "date": "2026-12-05",
+    "lesson": "In January 2022 the Hunga Tonga-Hunga Ha'apai eruption blasted out billions of pumice clasts that floated across the South Pacific for months, carrying their own portable microbiome. The glassy, vesicular rock is riddled with micro-pores that trap drifting cells and shelter them from grazers and UV while providing a huge surface for biofilm. Early colonizers scavenge whatever organic film and ash-fallen debris sticks to the stone; because pumice itself has almost no digestible carbon, the carbohydrate-rich surface film is the resource that matters, not fat or protein. The raft is sun-blasted at the surface (nutrient-poor, bright, warm) but the porous rock is the only refuge in an otherwise empty blue desert, so colonizing the pore spaces is the difference between persistence and being swept off the raft by current and grazers.",
+    "citation": "Bryan et al. 2012, 'Rapid, long-distance dispersal by pumice rafting'; Hunga Tonga 2022 pumice raft observations (Jolis et al.)",
+    "difficulty": "hard",
+    "realWorldBasis": "2022 Hunga Tonga-Hunga Ha'apai eruption pumice raft, South Pacific surface waters"
+  },
+  "env": {
+    "day.latitude": -20,
+    "day.dayOfYear": 20,
+    "diel.tempBase": 27,
+    "diel.tempAmp": 3,
+    "diel.foodFloor": 0.15,
+    "diel.waterDay.0": 10,
+    "diel.waterDay.1": 90,
+    "diel.waterDay.2": 120,
+    "diel.waterNight.0": 1,
+    "diel.waterNight.1": 6,
+    "diel.waterNight.2": 15,
+    "diel.q10": 2.4,
+    "substrate.count": 46,
+    "substrate.sizeMin": 24,
+    "substrate.sizeMax": 110,
+    "substrate.lifeMin": 60,
+    "substrate.lifeMax": 150,
+    "substrate.driftMin": 14,
+    "substrate.driftMax": 34,
+    "substrate.minPerRes": 3,
+    "respirationBase": 1.1,
+    "cell.startEnergy": 95,
+    "cell.divideThreshold": 190,
+    "cell.cystBelow": 20,
+    "cell.cystWake": 50,
+    "cell.chemoRange0": 360,
+    "cell.chemoRangePer": 170,
+    "eps.cost": 3,
+    "eps.lifePerLevel": 6,
+    "eps.threatRange": 120,
+    "predator.count": 5,
+    "predator.senseRange": 200,
+    "predator.wanderSpeed": 30,
+    "predator.chaseSpeed": 55,
+    "predator.metabolism": 12,
+    "phage.greenCount": 14,
+    "phage.goldCount": 3,
+    "phage.goldMinDist": 800
+  },
+  "resources": [
+    {
+      "index": 0,
+      "label": "Ash Film Lipid Fleck",
+      "enzymeLabel": "Lipase",
+      "color": "#9a8b6f"
+    },
+    {
+      "index": 1,
+      "label": "Dead Diatom Protein Scrap",
+      "enzymeLabel": "Protease",
+      "color": "#c2a15c"
+    },
+    {
+      "index": 2,
+      "label": "Biofilm Exopolysaccharide Crust",
+      "enzymeLabel": "Glycoside Hydrolase",
+      "color": "#d9c86a"
+    }
+  ],
+  "particles": {
+    "ashFilm": {
+      "label": "Windblown Ash Film",
+      "mix": [
+        0.2,
+        0.1,
+        0.7
+      ],
+      "shape": "shard",
+      "squash": 1,
+      "weight": 4
+    },
+    "biofilmCrust": {
+      "label": "Pumice Surface Biofilm",
+      "mix": [
+        0.1,
+        0.15,
+        0.75
+      ],
+      "shape": "aggregate",
+      "weight": 6
+    },
+    "deadPlankton": {
+      "label": "Sun-killed Plankton Bit",
+      "mix": [
+        0.3,
+        0.5,
+        0.2
+      ],
+      "shape": "ellipse",
+      "squash": 0.7,
+      "weight": 2
+    }
+  },
+  "actions": {
+    "enzyme0": {
+      "label": "Lipase",
+      "color": "#b8a06a",
+      "weight": 2
+    },
+    "enzyme1": {
+      "label": "Protease",
+      "color": "#d0a84a",
+      "weight": 2
+    },
+    "enzyme2": {
+      "label": "Glycoside Hydrolase",
+      "color": "#e0cf6a",
+      "weight": 7
+    },
+    "chemotaxis": {
+      "label": "Pore-Seeking Taxis",
+      "color": "#6fa8dc",
+      "weight": 6
+    },
+    "eps": {
+      "label": "Biofilm Anchor EPS",
+      "color": "#b5651d",
+      "weight": 5
+    },
+    "twitching": {
+      "label": "Pumice Pore Twitching",
+      "color": "#88cc88",
+      "weight": 4
+    },
+    "antibiotic": {
+      "label": "Antibiotic",
+      "color": "#cc5555",
+      "weight": 1
+    },
+    "crispr": {
+      "label": "CRISPR",
+      "color": "#5555cc",
+      "weight": 1
+    }
+  },
+  "organisms": {
+    "cells": [
+      {
+        "id": "raftColonizer",
+        "label": "Pumice-Rafting Biofilm Former",
+        "color": "#d9b84a",
+        "genome": {
+          "enzLvl": [
+            1,
+            1,
+            3
+          ],
+          "chemoLevel": 2,
+          "antibiotic": 0,
+          "eps": 2,
+          "crispr": false,
+          "twitching": true
+        },
+        "immigrateWeight": 6
+      },
+      {
+        "id": "openWaterCopiotroph",
+        "label": "Open-Water Opportunist",
+        "color": "#8899bb",
+        "genome": {
+          "enzLvl": [
+            2,
+            2,
+            1
+          ],
+          "chemoLevel": 1,
+          "antibiotic": 1,
+          "eps": 0,
+          "crispr": false,
+          "twitching": false
+        },
+        "immigrateWeight": 2
+      }
+    ],
+    "diatoms": [
+      {
+        "id": "strandedPennate",
+        "label": "Pumice-Stranded Pennate Diatom",
+        "color": "#88cc99",
+        "form": "pennate",
+        "sizeUm": 40,
+        "chain": 2,
+        "count": 30
+      }
+    ]
+  },
+  "terrain": [
+    {
+      "at": "top",
+      "thickness": 140,
+      "color": "#b8ae94",
+      "label": "Floating Pumice Raft",
+      "roughness": 0.65,
+      "porosity": 0.45,
+      "poreSize": 22,
+      "featureSize": 300,
+      "spires": 0.2,
+      "spireHeight": 60,
+      "spireWidth": 50,
+      "warp": 0.15
+    }
+  ],
+  "column": {
+    "enabled": true,
+    "layers": [
+      {
+        "depth": 0,
+        "tempC": 28,
+        "salinity": 35,
+        "light": 1,
+        "nutrient": 0.15
+      },
+      {
+        "depth": 15,
+        "tempC": 26,
+        "salinity": 35,
+        "light": 0.5,
+        "nutrient": 0.3
+      },
+      {
+        "depth": 40,
+        "tempC": 23,
+        "salinity": 35,
+        "light": 0.1,
+        "nutrient": 0.4
+      }
+    ],
+    "thermocline": {
+      "depth": 20,
+      "sharpness": 0.5
+    }
+  },
+  "schema": "bacteria-scenario",
+  "version": 1
+}
