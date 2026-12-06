@@ -1,0 +1,244 @@
+{
+  "meta": {
+    "title": "Danger at Dusk: Vibrio and the Horseshoe Crab Spawn",
+    "date": "2026-12-06",
+    "lesson": "Each May/June full moon, Atlantic horseshoe crabs (Limulus polyphemus) swarm Delaware Bay beaches to spawn, burying trillions of eggs in the sand. Many eggs get churned up, broken, or left exposed by wave action, flooding the intertidal sediment with yolk lipid and protein. Chitin-crusted crab fragments and molted exoskeletons add a third food stream. Copiotrophic Vibrio and Pseudoalteromonas populations explode on this seasonal pulse, racing shorebirds (which eat the eggs directly) and ciliate grazers for the spilled nutrients, while bacteriophage follow the bacterial bloom with a lag. The lesson: a predictable lunar pulse of lipid-rich egg yolk briefly turns a sandy beach into one of the richest patches in the coastal ocean, and the microbial response is fast, dense, and short-lived.",
+    "citation": "Botton, M.L. et al. (2003) 'Horseshoe crabs in a food web: who eats whom?' in Shuster et al., The American Horseshoe Crab; Zimmer-Faust & Case, chemosensory ecology of nutrient pulses.",
+    "difficulty": "normal",
+    "realWorldBasis": "Delaware Bay horseshoe crab spawning pulse, intertidal sand, lipid-rich egg bloom and Vibrio/Pseudoalteromonas succession"
+  },
+  "env": {
+    "substrate.count": 95,
+    "substrate.sizeMin": 32,
+    "substrate.sizeMax": 180,
+    "substrate.moteEnergy": 9,
+    "substrate.lifeMin": 70,
+    "substrate.lifeMax": 160,
+    "substrate.driftMin": 14,
+    "substrate.driftMax": 34,
+    "substrate.minPerRes": 3,
+    "diel.tempBase": 19,
+    "diel.tempAmp": 6,
+    "diel.foodFloor": 0.25,
+    "diel.grazeNight": 1.4,
+    "diel.q10": 2.2,
+    "day.latitude": 39,
+    "day.dayOfYear": 150,
+    "day.lengthSec": 220,
+    "cell.uptake": 17,
+    "cell.startEnergy": 100,
+    "cell.divideThreshold": 160,
+    "cell.swimCost": 1.4,
+    "cell.enzymeCost": 4.2,
+    "cell.chemoRange0": 340,
+    "cell.chemoBias": 1.1,
+    "respirationBase": 1,
+    "predator.count": 6,
+    "predator.senseRange": 190,
+    "predator.chaseSpeed": 48,
+    "predator.wanderSpeed": 30,
+    "predator.mealEnergy": 55,
+    "predator.immigratePerPrey": 0.05,
+    "phage.greenCount": 20,
+    "phage.goldCount": 3,
+    "phage.latent.0": 7,
+    "phage.latent.1": 12,
+    "phage.burst.0": 5,
+    "phage.burst.1": 10,
+    "diatom.immigrateEvery": 18
+  },
+  "resources": [
+    {
+      "index": 0,
+      "label": "Crab Egg Yolk Lipid",
+      "enzymeLabel": "Lipase",
+      "color": "#e8b84b"
+    },
+    {
+      "index": 1,
+      "label": "Egg Protein / Albumen",
+      "enzymeLabel": "Protease",
+      "color": "#d97a5e"
+    },
+    {
+      "index": 2,
+      "label": "Molt Chitin Fragment",
+      "enzymeLabel": "Chitinase",
+      "color": "#8fae9e"
+    }
+  ],
+  "particles": {
+    "eggCluster": {
+      "label": "Buried Egg Cluster",
+      "mix": [
+        7,
+        2,
+        0.5
+      ],
+      "shape": "aggregate",
+      "weight": 7
+    },
+    "brokenEgg": {
+      "label": "Surf-Broken Egg",
+      "mix": [
+        5,
+        4,
+        0.5
+      ],
+      "shape": "ellipse",
+      "squash": 0.8,
+      "weight": 5
+    },
+    "molt": {
+      "label": "Shed Exoskeleton Shard",
+      "mix": [
+        0.5,
+        1,
+        6
+      ],
+      "shape": "shard",
+      "weight": 3
+    }
+  },
+  "actions": {
+    "enzyme0": {
+      "label": "Lipase",
+      "color": "#e8b84b",
+      "weight": 6
+    },
+    "enzyme1": {
+      "label": "Protease",
+      "color": "#d97a5e",
+      "weight": 4
+    },
+    "enzyme2": {
+      "label": "Chitinase",
+      "color": "#8fae9e",
+      "weight": 2
+    },
+    "chemotaxis": {
+      "label": "Yolk Taxis",
+      "color": "#f4d35e",
+      "weight": 7
+    },
+    "antibiotic": {
+      "label": "Vibriocin",
+      "color": "#9b2335",
+      "weight": 3
+    },
+    "eps": {
+      "label": "Sand Biofilm",
+      "color": "#c2b280",
+      "weight": 3
+    },
+    "crispr": {
+      "label": "Phage Immunity",
+      "color": "#4a90d9",
+      "weight": 2
+    },
+    "twitching": {
+      "label": "Sand Pili Crawl",
+      "color": "#7a7a7a",
+      "weight": 2
+    }
+  },
+  "organisms": {
+    "cells": [
+      {
+        "id": "vibrio_founder",
+        "label": "Vibrio alginolyticus-like opportunist",
+        "color": "#e8955a",
+        "genome": {
+          "enzLvl": [
+            3,
+            2,
+            1
+          ],
+          "chemoLevel": 2,
+          "antibiotic": 1,
+          "eps": 0,
+          "crispr": false,
+          "twitching": true
+        },
+        "immigrateWeight": 6
+      },
+      {
+        "id": "pseudoalt_rival",
+        "label": "Pseudoalteromonas chitin specialist",
+        "color": "#6fa88f",
+        "genome": {
+          "enzLvl": [
+            1,
+            1,
+            3
+          ],
+          "chemoLevel": 1,
+          "antibiotic": 2,
+          "eps": 1,
+          "crispr": false,
+          "twitching": false
+        },
+        "immigrateWeight": 4
+      }
+    ],
+    "diatoms": [
+      {
+        "id": "beach_pennate",
+        "label": "Intertidal sand-dwelling pennate diatom",
+        "color": "#c9d97a",
+        "form": "pennate",
+        "sizeUm": 35,
+        "chain": 2,
+        "count": 40
+      }
+    ]
+  },
+  "terrain": [
+    {
+      "at": "bottom",
+      "thickness": 160,
+      "color": "#d8c79a",
+      "label": "Spawning Beach Sand",
+      "roughness": 0.5,
+      "porosity": 0.4,
+      "poreSize": 40,
+      "featureSize": 300,
+      "spires": 0,
+      "spireHeight": 0,
+      "spireWidth": 20,
+      "warp": 0.1
+    }
+  ],
+  "column": {
+    "enabled": true,
+    "layers": [
+      {
+        "depth": 0,
+        "tempC": 20,
+        "salinity": 24,
+        "light": 1,
+        "nutrient": 0.4
+      },
+      {
+        "depth": 0.4,
+        "tempC": 19,
+        "salinity": 25,
+        "light": 0.7,
+        "nutrient": 0.8
+      },
+      {
+        "depth": 1,
+        "tempC": 17,
+        "salinity": 27,
+        "light": 0.3,
+        "nutrient": 1
+      }
+    ],
+    "thermocline": {
+      "depth": 0.5,
+      "sharpness": 0.3
+    }
+  },
+  "schema": "bacteria-scenario",
+  "version": 1
+}

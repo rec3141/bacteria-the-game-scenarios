@@ -1092,6 +1092,14 @@
       "file": "scenarios/daily-2026-12-05.json"
     },
     {
+      "id": "daily-2026-12-06",
+      "title": "Danger at Dusk: Vibrio and the Horseshoe Crab Spawn",
+      "date": "2026-12-06",
+      "difficulty": "normal",
+      "realWorldBasis": "Delaware Bay horseshoe crab spawning pulse, intertidal sand, lipid-rich egg bloom and Vibrio/Pseudoalteromonas succession",
+      "file": "scenarios/daily-2026-12-06.json"
+    },
+    {
       "id": "deepwater-horizon",
       "title": "Deepwater Horizon: the oil-eaters",
       "date": "2026-07-18",
