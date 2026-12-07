@@ -1,0 +1,199 @@
+{
+  "meta": {
+    "title": "Milk Run: Pelagibacter's Dilution-to-Extinction Harvest",
+    "date": "2026-12-07",
+    "lesson": "SAR11 (Pelagibacter ubique) is the ocean's most abundant cell, yet for decades it defied culturing because it is adapted to starvation, not to the rich broth microbiologists fed everything else. It was finally grown by extinction dilution: diluting seawater until, on average, less than one cell occupied a tube, then feeding that tube almost nothing. This scenario recreates the streamlined-genome strategy under that lens: an open, nutrient-thin, low-density sea where a tiny, low-upkeep cell with modest enzymes and a long run length out-survives faster, hungrier rivals simply by needing less. There is no bloom to wait out here, no rich patch to defend; the lesson is that in the real ocean's vast oligotrophic majority, minimizing metabolic overhead beats maximizing uptake rate.",
+    "citation": "Rappe, M.S. et al. 2002. Nature 418: 630-633. Cultivation of the ubiquitous SAR11 marine bacterioplankton clade.",
+    "difficulty": "hard",
+    "realWorldBasis": "SAR11/Pelagibacter ubique dilution-to-extinction culturing from oligotrophic seawater"
+  },
+  "env": {
+    "respirationBase": 0.55,
+    "cell.radius": 3.5,
+    "cell.baseHalf": 6,
+    "cell.maxHalf": 14,
+    "cell.uptake": 8,
+    "cell.startEnergy": 70,
+    "cell.maxEnergy": 150,
+    "cell.divideThreshold": 120,
+    "cell.swimCost": 0.6,
+    "cell.enzymeCost": 2.5,
+    "cell.runMin": 3.5,
+    "cell.runMax": 7,
+    "cell.tumbleDur": 0.3,
+    "cell.cystBelow": 20,
+    "cell.cystWake": 35,
+    "cell.cystMetab": 0.02,
+    "cell.genomeUpkeep": 0.09,
+    "cell.thrust": 10000,
+    "cell.dragRate": 55,
+    "cell.maxSpeed": 140,
+    "substrate.count": 46,
+    "substrate.moteEnergy": 5,
+    "substrate.sizeMin": 24,
+    "substrate.sizeMax": 110,
+    "substrate.lifeMin": 160,
+    "substrate.lifeMax": 340,
+    "substrate.driftMin": 6,
+    "substrate.driftMax": 14,
+    "substrate.bloomEvery": 0.8,
+    "diel.tempBase": 21,
+    "diel.tempAmp": 2,
+    "diel.foodFloor": 0.5,
+    "diel.q10": 1.6,
+    "diel.waterDay.0": 10,
+    "diel.waterDay.1": 48,
+    "diel.waterDay.2": 70,
+    "diel.waterNight.0": 1,
+    "diel.waterNight.1": 5,
+    "diel.waterNight.2": 15,
+    "predator.count": 2,
+    "predator.senseRange": 110,
+    "predator.metabolism": 12,
+    "predator.minCount": 1,
+    "phage.greenCount": 6,
+    "phage.goldCount": 2,
+    "phage.goldMinDist": 900,
+    "day.lengthSec": 300,
+    "day.latitude": 25,
+    "day.dayOfYear": 172
+  },
+  "resources": [
+    {
+      "index": 0,
+      "label": "Lipid exudate droplet",
+      "enzymeLabel": "lipase (trace)",
+      "color": "#c9a86a"
+    },
+    {
+      "index": 1,
+      "label": "Dissolved amino-acid floc",
+      "enzymeLabel": "peptidase",
+      "color": "#8fae8f"
+    },
+    {
+      "index": 2,
+      "label": "Glycolate/carbohydrate mote",
+      "enzymeLabel": "glycosidase",
+      "color": "#6fa8c9"
+    }
+  ],
+  "particles": {
+    "p0": {
+      "label": "Sparse DOC floc",
+      "mix": [
+        0.15,
+        0.35,
+        0.5
+      ],
+      "shape": "shard",
+      "squash": 1,
+      "weight": 6
+    },
+    "p1": {
+      "label": "Fine protein strand",
+      "mix": [
+        0.1,
+        0.6,
+        0.3
+      ],
+      "shape": "aggregate",
+      "weight": 3
+    },
+    "p2": {
+      "label": "Glycolate drip",
+      "mix": [
+        0.05,
+        0.1,
+        0.85
+      ],
+      "shape": "ellipse",
+      "squash": 0.6,
+      "weight": 2
+    }
+  },
+  "actions": {
+    "enzyme0": {
+      "label": "Trace lipase",
+      "color": "#c9a86a",
+      "weight": 2
+    },
+    "enzyme1": {
+      "label": "Peptidase",
+      "color": "#8fae8f",
+      "weight": 4
+    },
+    "enzyme2": {
+      "label": "Glycosidase",
+      "color": "#6fa8c9",
+      "weight": 5
+    },
+    "chemotaxis": {
+      "label": "DOC-seeking taxis",
+      "color": "#bfe3ff",
+      "weight": 6
+    },
+    "antibiotic": {
+      "label": "Antibiotic",
+      "color": "#d94f4f",
+      "weight": 1
+    },
+    "eps": {
+      "label": "EPS sheath",
+      "color": "#cfd8dc",
+      "weight": 1
+    },
+    "crispr": {
+      "label": "CRISPR immunity",
+      "color": "#9b59b6",
+      "weight": 2
+    },
+    "twitching": {
+      "label": "Twitching pili",
+      "color": "#e67e22",
+      "weight": 0
+    }
+  },
+  "organisms": {
+    "cells": [
+      {
+        "id": "sar11",
+        "label": "Pelagibacter ubique (streamlined founder)",
+        "color": "#7fd4e0",
+        "genome": {
+          "enzLvl": [
+            1,
+            2,
+            2
+          ],
+          "chemoLevel": 2,
+          "antibiotic": 0,
+          "eps": 0,
+          "crispr": false,
+          "twitching": false
+        },
+        "immigrateWeight": 10
+      },
+      {
+        "id": "copiotroph",
+        "label": "Fast-growing copiotroph rival",
+        "color": "#e08f3c",
+        "genome": {
+          "enzLvl": [
+            2,
+            2,
+            2
+          ],
+          "chemoLevel": 1,
+          "antibiotic": 1,
+          "eps": 1,
+          "crispr": false,
+          "twitching": false
+        },
+        "immigrateWeight": 3
+      }
+    ]
+  },
+  "schema": "bacteria-scenario",
+  "version": 1
+}

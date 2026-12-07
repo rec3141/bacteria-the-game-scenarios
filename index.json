@@ -1100,6 +1100,14 @@
       "file": "scenarios/daily-2026-12-06.json"
     },
     {
+      "id": "daily-2026-12-07",
+      "title": "Milk Run: Pelagibacter's Dilution-to-Extinction Harvest",
+      "date": "2026-12-07",
+      "difficulty": "hard",
+      "realWorldBasis": "SAR11/Pelagibacter ubique dilution-to-extinction culturing from oligotrophic seawater",
+      "file": "scenarios/daily-2026-12-07.json"
+    },
+    {
       "id": "deepwater-horizon",
       "title": "Deepwater Horizon: the oil-eaters",
       "date": "2026-07-18",
