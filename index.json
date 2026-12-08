@@ -1108,6 +1108,14 @@
       "file": "scenarios/daily-2026-12-07.json"
     },
     {
+      "id": "daily-2026-12-08",
+      "title": "Horseshoe Crab Spawn: Vibrio Rides the Egg Tide",
+      "date": "2026-12-08",
+      "difficulty": "normal",
+      "realWorldBasis": "Delaware Bay horseshoe crab (Limulus polyphemus) spawning pulse and Vibrio/Pseudoalteromonas egg-lipid bloom succession",
+      "file": "scenarios/daily-2026-12-08.json"
+    },
+    {
       "id": "deepwater-horizon",
       "title": "Deepwater Horizon: the oil-eaters",
       "date": "2026-07-18",

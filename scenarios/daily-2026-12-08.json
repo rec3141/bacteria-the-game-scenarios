@@ -1,0 +1,237 @@
+{
+  "actions": {
+    "enzyme0": {
+      "label": "Lipase (wax-ester cleaver)",
+      "color": "#e8c468",
+      "weight": 6
+    },
+    "enzyme1": {
+      "label": "Protease",
+      "color": "#d85a5a",
+      "weight": 3
+    },
+    "enzyme2": {
+      "label": "Chitinase",
+      "color": "#6fc2d8",
+      "weight": 2
+    },
+    "chemotaxis": {
+      "label": "Copepod-scent taxis",
+      "color": "#9ad1ff",
+      "weight": 6
+    },
+    "antibiotic": {
+      "label": "Bacteriocin burst",
+      "color": "#ff7777",
+      "weight": 3
+    },
+    "eps": {
+      "label": "Mucoid capsule",
+      "color": "#bbbbdd",
+      "weight": 4
+    },
+    "crispr": {
+      "label": "CRISPR immunity",
+      "color": "#aaffaa",
+      "weight": 3
+    },
+    "twitching": {
+      "label": "Pilus grip",
+      "color": "#ffcc88",
+      "weight": 2
+    }
+  },
+  "column": {
+    "enabled": true,
+    "layers": [
+      {
+        "depth": 0,
+        "tempC": 4,
+        "salinity": 32,
+        "light": 0.55,
+        "nutrient": 0.3
+      },
+      {
+        "depth": 40,
+        "tempC": 3,
+        "salinity": 32,
+        "light": 0.15,
+        "nutrient": 0.6
+      },
+      {
+        "depth": 90,
+        "tempC": 2,
+        "salinity": 33,
+        "light": 0.02,
+        "nutrient": 0.85
+      }
+    ],
+    "thermocline": {
+      "depth": 45,
+      "sharpness": 0.6
+    }
+  },
+  "env": {
+    "day.lengthSec": 260,
+    "day.latitude": 39,
+    "day.dayOfYear": 350,
+    "diel.tempBase": 3,
+    "diel.tempAmp": 1.5,
+    "diel.foodFloor": 0.5,
+    "diel.q10": 2.3,
+    "diel.q10RefC": 5,
+    "diel.waterNight.0": 1,
+    "diel.waterNight.1": 6,
+    "diel.waterNight.2": 14,
+    "diel.waterDay.0": 30,
+    "diel.waterDay.1": 70,
+    "diel.waterDay.2": 60,
+    "substrate.count": 95,
+    "substrate.sizeMin": 34,
+    "substrate.sizeMax": 170,
+    "substrate.lifeMin": 90,
+    "substrate.lifeMax": 200,
+    "substrate.driftMin": 4,
+    "substrate.driftMax": 10,
+    "substrate.minPerRes": 3,
+    "cell.chemoRange0": 380,
+    "cell.chemoRangePer": 180,
+    "cell.chemoBias": 1.3,
+    "cell.uptake": 17,
+    "cell.swimCost": 1,
+    "respirationBase": 0.55,
+    "cell.cystBelow": 20,
+    "cell.cystMetab": 0.02,
+    "predator.count": 5,
+    "predator.wanderSpeed": 16,
+    "predator.chaseSpeed": 28,
+    "predator.senseRange": 150,
+    "predator.metabolism": 7,
+    "predator.mealEnergy": 50,
+    "phage.greenCount": 14,
+    "phage.goldCount": 3,
+    "phage.latent.0": 11,
+    "phage.latent.1": 18,
+    "eps.cost": 3.2,
+    "eps.threatRange": 110
+  },
+  "meta": {
+    "title": "Horseshoe Crab Spawn: Vibrio Rides the Egg Tide",
+    "date": "2026-12-08",
+    "lesson": "Every spring on Delaware Bay, horseshoe crabs come ashore by the hundreds of thousands to spawn, burying lipid-rich eggs in the sand. Storms and crowding churn many eggs back up into the shallow water column, dumping a sudden, concentrated pulse of fat and protein into an otherwise lean estuarine edge. Copiotrophic bacteria like Vibrio and Pseudoalteromonas, normally scarce and starving, sense the plume of dissolved amino acids and fatty compounds and swim hard up the gradient (chemotaxis), then switch on lipases to crack open the egg's wax-ester yolk. The bloom is explosive and brief: as Vibrio numbers spike, so does its matched bacteriophage population, and resource-competing bacteriocin producers jockey for the same patch, so the feast collapses almost as fast as it began. This level asks you to exploit a boom in a cold, nutrient-poor inshore water, racing lipid-hungry rivals and incoming phage before the egg pulse disperses.",
+    "citation": "Delaware Bay horseshoe crab spawning ecology; Botton et al. studies of egg-derived nutrient pulses and associated bacterial blooms.",
+    "difficulty": "normal",
+    "realWorldBasis": "Delaware Bay horseshoe crab (Limulus polyphemus) spawning pulse and Vibrio/Pseudoalteromonas egg-lipid bloom succession"
+  },
+  "organisms": {
+    "cells": [
+      {
+        "id": "vibrio_founder",
+        "label": "Vibrio sp. (egg-lipid specialist)",
+        "color": "#e8b84a",
+        "genome": {
+          "enzLvl": [
+            3,
+            1,
+            1
+          ],
+          "chemoLevel": 2,
+          "antibiotic": 0,
+          "eps": 0,
+          "crispr": false,
+          "twitching": true
+        },
+        "immigrateWeight": 6
+      },
+      {
+        "id": "pseudoalt_rival",
+        "label": "Pseudoalteromonas (bacteriocin rival)",
+        "color": "#d8667a",
+        "genome": {
+          "enzLvl": [
+            2,
+            2,
+            1
+          ],
+          "chemoLevel": 1,
+          "antibiotic": 2,
+          "eps": 1,
+          "crispr": false,
+          "twitching": false
+        },
+        "immigrateWeight": 4
+      }
+    ]
+  },
+  "particles": {
+    "egg0": {
+      "label": "Fresh horseshoe crab egg clump",
+      "mix": [
+        8,
+        2,
+        0
+      ],
+      "shape": "aggregate",
+      "weight": 7
+    },
+    "egg1": {
+      "label": "Buried older egg mass",
+      "mix": [
+        6,
+        3,
+        1
+      ],
+      "shape": "ellipse",
+      "squash": 0.7,
+      "weight": 4
+    },
+    "detritus": {
+      "label": "Sand-worked egg debris",
+      "mix": [
+        4,
+        3,
+        3
+      ],
+      "shape": "shard",
+      "weight": 2
+    }
+  },
+  "resources": [
+    {
+      "index": 0,
+      "label": "Wax-ester yolk lipid",
+      "enzymeLabel": "Lipase",
+      "color": "#e8c468"
+    },
+    {
+      "index": 1,
+      "label": "Egg protein",
+      "enzymeLabel": "Protease",
+      "color": "#d85a5a"
+    },
+    {
+      "index": 2,
+      "label": "Chitin shell fragment",
+      "enzymeLabel": "Chitinase",
+      "color": "#6fc2d8"
+    }
+  ],
+  "schema": "bacteria-scenario",
+  "terrain": [
+    {
+      "at": "bottom",
+      "thickness": 130,
+      "color": "#c9b183",
+      "label": "Intertidal sand with buried egg pockets",
+      "roughness": 0.5,
+      "porosity": 0.45,
+      "poreSize": 50,
+      "featureSize": 300,
+      "spires": 0,
+      "spireHeight": 0,
+      "spireWidth": 10,
+      "warp": 0.1
+    }
+  ],
+  "version": 1
+}
