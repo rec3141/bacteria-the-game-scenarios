@@ -1116,6 +1116,14 @@
       "file": "scenarios/daily-2026-12-08.json"
     },
     {
+      "id": "daily-2026-12-09",
+      "title": "Spring Thaw Flush: Pseudomonas on a Melting Alpine Snowpack",
+      "date": "2026-12-09",
+      "difficulty": "normal",
+      "realWorldBasis": "Alpine snowpack meltwater pulse microbiology, Sierra Nevada/Rocky Mountains",
+      "file": "scenarios/daily-2026-12-09.json"
+    },
+    {
       "id": "deepwater-horizon",
       "title": "Deepwater Horizon: the oil-eaters",
       "date": "2026-07-18",

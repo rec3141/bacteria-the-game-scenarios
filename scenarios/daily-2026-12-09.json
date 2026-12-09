@@ -1,0 +1,258 @@
+{
+  "meta": {
+    "title": "Spring Thaw Flush: Pseudomonas on a Melting Alpine Snowpack",
+    "date": "2026-12-09",
+    "lesson": "As a seasonal alpine snowpack ripens in spring, meltwater percolates downward carrying dissolved organic carbon, pollen, and dust-borne nutrients accumulated over winter. This pulse briefly fuels psychrotolerant bacteria (Pseudomonas, Polaromonas) living in the slush at the snow-soil interface before the water drains away entirely. The window is short and nutrients are patchy and fat-dominated (plant waxes, pollen lipids), rewarding fast lipases. Cold temperatures keep everyone sluggish, grazers are scarce, and the diel cycle is compressed by high-altitude sun exposure with sharp night chill. This teaches how ephemeral hydrological pulses create brief bacterial blooms even in environments that look frozen and lifeless.",
+    "citation": "Based on studies of snowpack microbial communities and meltwater nutrient pulses in alpine/subalpine catchments (e.g. Sierra Nevada, Rocky Mountains snowmelt microbiology).",
+    "difficulty": "normal",
+    "realWorldBasis": "Alpine snowpack meltwater pulse microbiology, Sierra Nevada/Rocky Mountains"
+  },
+  "env": {
+    "day.lengthSec": 200,
+    "day.latitude": 39,
+    "day.dayOfYear": 95,
+    "diel.tempBase": 2,
+    "diel.tempAmp": 6,
+    "diel.tempLag": 0.08,
+    "diel.foodFloor": 0.22,
+    "diel.grazeNight": 0.6,
+    "diel.lightGamma": 2.4,
+    "diel.twilight": 0.3,
+    "diel.waterNight.0": 4,
+    "diel.waterNight.1": 12,
+    "diel.waterNight.2": 28,
+    "diel.waterDay.0": 60,
+    "diel.waterDay.1": 90,
+    "diel.waterDay.2": 100,
+    "diel.goldTint": 0.2,
+    "diel.q10": 2.4,
+    "diel.q10RefC": 20,
+    "substrate.count": 70,
+    "substrate.sizeMin": 26,
+    "substrate.sizeMax": 150,
+    "substrate.sizeExp": 1.9,
+    "substrate.lifeMin": 55,
+    "substrate.lifeMax": 140,
+    "substrate.dissolveTime": 6,
+    "substrate.driftMin": 5,
+    "substrate.driftMax": 14,
+    "substrate.bloomEvery": 0.4,
+    "respirationBase": 0.7,
+    "cell.swimCost": 0.9,
+    "cell.uptake": 11,
+    "cell.startEnergy": 95,
+    "cell.divideThreshold": 160,
+    "cell.cystBelow": 20,
+    "cell.cystWake": 50,
+    "cell.cystMetab": 0.025,
+    "cell.runMin": 2.2,
+    "cell.runMax": 4.2,
+    "predator.count": 2,
+    "predator.wanderSpeed": 16,
+    "predator.chaseSpeed": 28,
+    "predator.senseRange": 120,
+    "predator.metabolism": 7,
+    "predator.minCount": 1,
+    "predator.immigrateEvery": 14,
+    "phage.greenCount": 10,
+    "phage.goldCount": 3,
+    "phage.goldMinDist": 500
+  },
+  "resources": [
+    {
+      "index": 0,
+      "label": "Pollen/Wax Lipid Film",
+      "enzymeLabel": "Lipase (wax-ester hydrolase)",
+      "color": "#d9b35c"
+    },
+    {
+      "index": 1,
+      "label": "Dust-borne Protein Aggregate",
+      "enzymeLabel": "Protease",
+      "color": "#8a7a66"
+    },
+    {
+      "index": 2,
+      "label": "Meltwater DOC Flocs",
+      "enzymeLabel": "Glycosidase",
+      "color": "#bfe3f0"
+    }
+  ],
+  "particles": {
+    "pollenFilm": {
+      "label": "Pollen Wax Film",
+      "mix": [
+        0.7,
+        0.1,
+        0.2
+      ],
+      "shape": "shard",
+      "squash": 1,
+      "weight": 7
+    },
+    "dustAgg": {
+      "label": "Dust-Protein Aggregate",
+      "mix": [
+        0.15,
+        0.6,
+        0.25
+      ],
+      "shape": "aggregate",
+      "weight": 4
+    },
+    "docFloc": {
+      "label": "DOC Floc",
+      "mix": [
+        0.2,
+        0.2,
+        0.6
+      ],
+      "shape": "aggregate",
+      "weight": 5
+    }
+  },
+  "actions": {
+    "enzyme0": {
+      "label": "Lipase Burst",
+      "color": "#d9b35c",
+      "weight": 6
+    },
+    "enzyme1": {
+      "label": "Protease Burst",
+      "color": "#8a7a66",
+      "weight": 3
+    },
+    "enzyme2": {
+      "label": "Glycosidase Burst",
+      "color": "#bfe3f0",
+      "weight": 4
+    },
+    "chemotaxis": {
+      "label": "Meltwater Taxis",
+      "color": "#9fd8ff",
+      "weight": 5
+    },
+    "antibiotic": {
+      "label": "Bacteriocin",
+      "color": "#c75c5c",
+      "weight": 2
+    },
+    "eps": {
+      "label": "Cold-Shock EPS",
+      "color": "#e8e8e8",
+      "weight": 3
+    },
+    "crispr": {
+      "label": "CRISPR",
+      "color": "#7a7a7a",
+      "weight": 2
+    },
+    "twitching": {
+      "label": "Twitching Pili",
+      "color": "#5c8ac7",
+      "weight": 1
+    }
+  },
+  "organisms": {
+    "cells": [
+      {
+        "id": "pseudomonas_founder",
+        "label": "Pseudomonas sp. (snowpack isolate)",
+        "color": "#d9b35c",
+        "genome": {
+          "enzLvl": [
+            3,
+            1,
+            2
+          ],
+          "chemoLevel": 2,
+          "antibiotic": 0,
+          "eps": 1,
+          "crispr": false,
+          "twitching": false
+        },
+        "immigrateWeight": 6
+      },
+      {
+        "id": "polaromonas_rival",
+        "label": "Polaromonas sp. (glacier ice strain)",
+        "color": "#7fb3d5",
+        "genome": {
+          "enzLvl": [
+            1,
+            2,
+            3
+          ],
+          "chemoLevel": 1,
+          "antibiotic": 1,
+          "eps": 2,
+          "crispr": true,
+          "twitching": false
+        },
+        "immigrateWeight": 3
+      }
+    ]
+  },
+  "column": {
+    "enabled": true,
+    "layers": [
+      {
+        "depth": 0,
+        "tempC": 1,
+        "salinity": 0,
+        "light": 0.9,
+        "nutrient": 0.3
+      },
+      {
+        "depth": 0.4,
+        "tempC": 2,
+        "salinity": 0,
+        "light": 0.5,
+        "nutrient": 0.7
+      },
+      {
+        "depth": 1,
+        "tempC": 3,
+        "salinity": 0,
+        "light": 0.1,
+        "nutrient": 0.9
+      }
+    ],
+    "thermocline": {
+      "depth": 0.5,
+      "sharpness": 0.4
+    }
+  },
+  "terrain": [
+    {
+      "at": "top",
+      "thickness": 180,
+      "color": "#eef6fb",
+      "label": "Ripening Snowpack",
+      "roughness": 0.5,
+      "porosity": 0.45,
+      "poreSize": 40,
+      "featureSize": 300,
+      "spires": 0,
+      "spireHeight": 0,
+      "spireWidth": 10,
+      "warp": 0.1
+    },
+    {
+      "at": "bottom",
+      "thickness": 90,
+      "color": "#5a4a3a",
+      "label": "Frozen Soil Interface",
+      "roughness": 0.35,
+      "porosity": 0.3,
+      "poreSize": 25,
+      "featureSize": 200,
+      "spires": 0,
+      "spireHeight": 0,
+      "spireWidth": 10,
+      "warp": 0
+    }
+  ],
+  "schema": "bacteria-scenario",
+  "version": 1
+}
