@@ -1124,6 +1124,14 @@
       "file": "scenarios/daily-2026-12-09.json"
     },
     {
+      "id": "daily-2026-12-10",
+      "title": "Edge of the Abyss: Methane Seep Mats of the Costa Rica Margin",
+      "date": "2026-12-10",
+      "difficulty": "hard",
+      "realWorldBasis": "Costa Rica margin methane seeps, ~1000m depth, sulfide-oxidizing Beggiatoa mats at the sulfide-oxygen interface",
+      "file": "scenarios/daily-2026-12-10.json"
+    },
+    {
       "id": "deepwater-horizon",
       "title": "Deepwater Horizon: the oil-eaters",
       "date": "2026-07-18",
