@@ -1,0 +1,217 @@
+{
+  "meta": {
+    "title": "Snow Globe Shallows: Nitrogen Fixers of a Tropical Reef Flat",
+    "date": "2026-12-12",
+    "lesson": "On a sunlit tropical sandflat, filamentous cyanobacterial mats fix nitrogen in a tight day-night rhythm: nitrogenase is destroyed by oxygen, so these mats fix N2 mostly at night or in anoxic microzones, then switch to photosynthesis by day. The carbohydrate-rich mucilage they exude feeds a crowd of heterotrophic bacteria that graze the mat's edges. This level plays that handoff: a phototrophic founder must bank energy through a long tropical day, survive grazers that intensify at night, and hold its ground on a carbohydrate-dominated particle field against chemotactic competitors drawn to the same sugary exudate.",
+    "citation": "Based on diel nitrogen fixation studies of tropical lagoon cyanobacterial mats (e.g. Lizard Island, Great Barrier Reef lagoon flats).",
+    "difficulty": "normal",
+    "realWorldBasis": "Tropical lagoon sandflat cyanobacterial mat diel nitrogen fixation cycle"
+  },
+  "env": {
+    "day.lengthSec": 260,
+    "day.latitude": 14,
+    "day.dayOfYear": 172,
+    "day.startHour": 6,
+    "diel.tempBase": 29,
+    "diel.tempAmp": 3,
+    "diel.foodFloor": 0.4,
+    "diel.q10": 2.3,
+    "diel.q10RefC": 29,
+    "diel.grazeNight": 1.6,
+    "diel.lightGamma": 1.5,
+    "diel.waterDay.0": 40,
+    "diel.waterDay.1": 150,
+    "diel.waterDay.2": 140,
+    "diel.waterNight.0": 3,
+    "diel.waterNight.1": 18,
+    "diel.waterNight.2": 28,
+    "diel.goldTint": 0.22,
+    "substrate.count": 80,
+    "substrate.sizeMin": 32,
+    "substrate.sizeMax": 170,
+    "substrate.lifeMin": 110,
+    "substrate.lifeMax": 240,
+    "substrate.driftMin": 7,
+    "substrate.driftMax": 16,
+    "substrate.minPerRes": 3,
+    "column.photoRate": 9,
+    "cell.chemoBias": 1.1,
+    "cell.cystBelow": 18,
+    "cell.cystWake": 50,
+    "predator.count": 5,
+    "predator.senseRange": 190,
+    "predator.wanderSpeed": 22,
+    "predator.chaseSpeed": 40,
+    "predator.metabolism": 9,
+    "respirationBase": 0.8
+  },
+  "resources": [
+    {
+      "index": 0,
+      "label": "Lipid droplet",
+      "enzymeLabel": "Lipase",
+      "color": "#d8b45a"
+    },
+    {
+      "index": 1,
+      "label": "Protein detritus",
+      "enzymeLabel": "Protease",
+      "color": "#c97b63"
+    },
+    {
+      "index": 2,
+      "label": "Mucilage sugar",
+      "enzymeLabel": "Glycosidase",
+      "color": "#7fd4c9"
+    }
+  ],
+  "particles": {
+    "mucilage": {
+      "label": "Cyanobacterial mucilage clump",
+      "mix": [
+        0.1,
+        0.1,
+        0.8
+      ],
+      "shape": "aggregate",
+      "weight": 7
+    },
+    "sandDetritus": {
+      "label": "Sand-flat detritus",
+      "mix": [
+        0.2,
+        0.5,
+        0.3
+      ],
+      "shape": "shard",
+      "weight": 3
+    }
+  },
+  "actions": {
+    "enzyme0": {
+      "label": "Lipase",
+      "color": "#d8b45a",
+      "weight": 2
+    },
+    "enzyme1": {
+      "label": "Protease",
+      "color": "#c97b63",
+      "weight": 3
+    },
+    "enzyme2": {
+      "label": "Glycosidase",
+      "color": "#7fd4c9",
+      "weight": 6
+    },
+    "chemotaxis": {
+      "label": "Sugar-seeking taxis",
+      "color": "#9be8d8",
+      "weight": 5
+    },
+    "eps": {
+      "label": "Mat mucilage sheath",
+      "color": "#4fae9c",
+      "weight": 4
+    }
+  },
+  "organisms": {
+    "cells": [
+      {
+        "id": "cyano_founder",
+        "label": "Filamentous nitrogen-fixing cyanobacterium",
+        "color": "#3fae7c",
+        "genome": {
+          "enzLvl": [
+            1,
+            1,
+            3
+          ],
+          "chemoLevel": 1,
+          "antibiotic": 0,
+          "eps": 2,
+          "crispr": false,
+          "twitching": false,
+          "phototroph": true
+        },
+        "immigrateWeight": 6
+      },
+      {
+        "id": "heterotroph_grazer",
+        "label": "Mucilage-feeding heterotroph",
+        "color": "#c98b4a",
+        "genome": {
+          "enzLvl": [
+            1,
+            2,
+            3
+          ],
+          "chemoLevel": 2,
+          "antibiotic": 0,
+          "eps": 0,
+          "crispr": false,
+          "twitching": true
+        },
+        "immigrateWeight": 4
+      }
+    ],
+    "diatoms": [
+      {
+        "id": "lagoon_pennate",
+        "label": "Sand-flat pennate diatom",
+        "color": "#caa96e",
+        "form": "pennate",
+        "sizeUm": 45,
+        "chain": 2,
+        "count": 40,
+        "toxin": null
+      }
+    ]
+  },
+  "terrain": [
+    {
+      "at": "bottom",
+      "thickness": 160,
+      "color": "#d9c79a",
+      "label": "Carbonate sand flat",
+      "roughness": 0.4,
+      "porosity": 0.35,
+      "poreSize": 30,
+      "featureSize": 300,
+      "spires": 0,
+      "spireHeight": 0,
+      "spireWidth": 10,
+      "warp": 0.15
+    }
+  ],
+  "column": {
+    "layers": [
+      {
+        "depth": 0,
+        "tempC": 29,
+        "salinity": 35,
+        "light": 1,
+        "nutrient": 0.3
+      },
+      {
+        "depth": 0.5,
+        "tempC": 28.5,
+        "salinity": 35,
+        "light": 0.7,
+        "nutrient": 0.45
+      },
+      {
+        "depth": 1,
+        "tempC": 27,
+        "salinity": 35,
+        "light": 0.3,
+        "nutrient": 0.6
+      }
+    ],
+    "thermocline": {
+      "depth": 0.8,
+      "sharpness": 0.2
+    }
+  },
+  "schema": "bacteria-scenario",
+  "version": 1
+}
