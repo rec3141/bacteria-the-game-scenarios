@@ -1148,6 +1148,14 @@
       "file": "scenarios/daily-2026-12-12.json"
     },
     {
+      "id": "daily-2026-12-13",
+      "title": "Squid Beak Rush: The Chitin Hour Begins",
+      "date": "2026-12-13",
+      "difficulty": "hard",
+      "realWorldBasis": "Chitinolytic bacterial succession on jumbo squid (Dosidicus gigas) carcass falls in the Gulf of California mesopelagic zone",
+      "file": "scenarios/daily-2026-12-13.json"
+    },
+    {
       "id": "deepwater-horizon",
       "title": "Deepwater Horizon: the oil-eaters",
       "date": "2026-07-18",

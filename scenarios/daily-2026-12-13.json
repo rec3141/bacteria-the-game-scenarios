@@ -1,0 +1,247 @@
+{
+  "actions": {
+    "enzyme0": {
+      "label": "Lipase",
+      "color": "#e8c547",
+      "weight": 4
+    },
+    "enzyme1": {
+      "label": "Protease",
+      "color": "#d1495b",
+      "weight": 3
+    },
+    "enzyme2": {
+      "label": "Chitinase",
+      "color": "#43aa8b",
+      "weight": 6
+    },
+    "chemotaxis": {
+      "label": "Chitin-gradient taxis",
+      "color": "#8ecae6",
+      "weight": 5
+    },
+    "antibiotic": {
+      "label": "Bacteriocin burst",
+      "color": "#f94144",
+      "weight": 3
+    },
+    "eps": {
+      "label": "Biofilm capsule",
+      "color": "#90be6d",
+      "weight": 3
+    },
+    "crispr": {
+      "label": "CRISPR immunity",
+      "color": "#577590",
+      "weight": 2
+    },
+    "twitching": {
+      "label": "Pili twitching",
+      "color": "#f3722c",
+      "weight": 2
+    }
+  },
+  "column": {
+    "enabled": true,
+    "layers": [
+      {
+        "depth": 0,
+        "tempC": 24,
+        "salinity": 35,
+        "light": 0.9,
+        "nutrient": 0.2
+      },
+      {
+        "depth": 0.3,
+        "tempC": 20,
+        "salinity": 35,
+        "light": 0.5,
+        "nutrient": 0.4
+      },
+      {
+        "depth": 0.6,
+        "tempC": 15,
+        "salinity": 35.5,
+        "light": 0.1,
+        "nutrient": 0.7
+      },
+      {
+        "depth": 1,
+        "tempC": 10,
+        "salinity": 36,
+        "light": 0,
+        "nutrient": 1
+      }
+    ],
+    "thermocline": {
+      "depth": 0.45,
+      "sharpness": 0.7
+    }
+  },
+  "env": {
+    "diel.tempBase": 16,
+    "diel.tempAmp": 4,
+    "diel.foodFloor": 0.3,
+    "substrate.count": 95,
+    "substrate.sizeMin": 28,
+    "substrate.sizeMax": 190,
+    "substrate.lifeMin": 60,
+    "substrate.lifeMax": 140,
+    "substrate.driftMin": 4,
+    "substrate.driftMax": 10,
+    "substrate.minPerRes": 3,
+    "cell.chemoRange0": 380,
+    "cell.chemoRangePer": 180,
+    "cell.chemoBias": 1.3,
+    "cell.enzymeCooldown.0": 0.6,
+    "cell.enzymeCooldown.1": 1.3,
+    "enzyme.maxRadius": 30,
+    "enzyme.life": 6,
+    "phage.greenCount": 30,
+    "phage.goldCount": 3,
+    "phage.burst.0": 10,
+    "phage.burst.1": 20,
+    "phage.latent.0": 6,
+    "phage.latent.1": 10,
+    "phage.adsorbBase": 0.4,
+    "predator.count": 6,
+    "predator.senseRange": 200,
+    "predator.chaseSpeed": 55,
+    "predator.wanderSpeed": 30,
+    "predator.metabolism": 8,
+    "predator.mealEnergy": 65,
+    "respirationBase": 1.1,
+    "cell.startEnergy": 120,
+    "cell.divideThreshold": 165,
+    "diel.waterDay.0": 30,
+    "diel.waterDay.1": 90,
+    "diel.waterDay.2": 80,
+    "diel.waterNight.0": 4,
+    "diel.waterNight.1": 12,
+    "diel.waterNight.2": 26,
+    "day.latitude": 27,
+    "day.dayOfYear": 200,
+    "day.lengthSec": 260
+  },
+  "meta": {
+    "title": "Squid Beak Rush: The Chitin Hour Begins",
+    "date": "2026-12-13",
+    "lesson": "A jumbo squid carcass sinks into the Gulf of California's oxygen minimum zone, and within the first hour its chitin-rich beak and pen begin leaching dissolved organic carbon. Copiotrophic Vibrio and Pseudoalteromonas lineages that were drifting at background density sense the chitin plume with chemotaxis, race upgradient, and begin secreting chitinase to crack the carcass open from outside in. The resulting bloom is explosive but short-lived: a dense susceptible population is exactly what a matched bacteriophage reservoir needs, and lysis events ripple through the colony as fast as growth did. This level asks the player to found a chitinolytic lineage, win the race to the falling carcass, and then survive the phage crash that always follows a chitin rush - the same boom-bust rhythm oceanographers have filmed in real time on squid falls off La Paz.",
+    "citation": "Pasulka et al. (2015) Deep-Sea Research II; Beman & Carlson chitin-flux studies, Gulf of California squid falls",
+    "difficulty": "hard",
+    "realWorldBasis": "Chitinolytic bacterial succession on jumbo squid (Dosidicus gigas) carcass falls in the Gulf of California mesopelagic zone"
+  },
+  "organisms": {
+    "cells": [
+      {
+        "id": "founder",
+        "label": "Vibrio chitinivorans",
+        "color": "#43aa8b",
+        "genome": {
+          "enzLvl": [
+            1,
+            1,
+            3
+          ],
+          "chemoLevel": 2,
+          "antibiotic": 0,
+          "eps": 0,
+          "crispr": false,
+          "twitching": true
+        },
+        "immigrateWeight": 6
+      },
+      {
+        "id": "competitor",
+        "label": "Pseudoalteromonas sp.",
+        "color": "#f3722c",
+        "genome": {
+          "enzLvl": [
+            0,
+            2,
+            2
+          ],
+          "chemoLevel": 1,
+          "antibiotic": 1,
+          "eps": 1,
+          "crispr": false,
+          "twitching": false
+        },
+        "immigrateWeight": 4
+      }
+    ]
+  },
+  "particles": {
+    "beakFragment": {
+      "label": "Squid beak fragment",
+      "mix": [
+        0,
+        1,
+        6
+      ],
+      "shape": "shard",
+      "squash": 1,
+      "weight": 7
+    },
+    "penShard": {
+      "label": "Chitinous pen shard",
+      "mix": [
+        0,
+        0,
+        8
+      ],
+      "shape": "shard",
+      "squash": 1,
+      "weight": 5
+    },
+    "mantleTissue": {
+      "label": "Mantle tissue clump",
+      "mix": [
+        2,
+        5,
+        1
+      ],
+      "shape": "aggregate",
+      "squash": 0.8,
+      "weight": 3
+    }
+  },
+  "resources": [
+    {
+      "index": 0,
+      "label": "Lipid residue",
+      "enzymeLabel": "Lipase",
+      "color": "#e8c547"
+    },
+    {
+      "index": 1,
+      "label": "Mantle protein",
+      "enzymeLabel": "Protease",
+      "color": "#d1495b"
+    },
+    {
+      "index": 2,
+      "label": "Chitin",
+      "enzymeLabel": "Chitinase",
+      "color": "#43aa8b"
+    }
+  ],
+  "schema": "bacteria-scenario",
+  "terrain": [
+    {
+      "at": "bottom",
+      "thickness": 120,
+      "color": "#3a3028",
+      "label": "Sediment floor beneath the fall",
+      "roughness": 0.5,
+      "porosity": 0.25,
+      "poreSize": 30,
+      "featureSize": 300,
+      "spires": 0,
+      "spireHeight": 0,
+      "spireWidth": 40,
+      "warp": 0.1
+    }
+  ],
+  "version": 1
+}
