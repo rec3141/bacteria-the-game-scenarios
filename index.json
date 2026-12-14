@@ -1156,6 +1156,14 @@
       "file": "scenarios/daily-2026-12-13.json"
     },
     {
+      "id": "daily-2026-12-14",
+      "title": "Shrimp Shell Snow: Krill Molt Pulse Beneath the Scotia Sea Ice",
+      "date": "2026-12-14",
+      "difficulty": "normal",
+      "realWorldBasis": "Antarctic krill (Euphausia superba) synchronous molting and chitin-driven bacterial succession, Scotia Sea under pack ice",
+      "file": "scenarios/daily-2026-12-14.json"
+    },
+    {
       "id": "deepwater-horizon",
       "title": "Deepwater Horizon: the oil-eaters",
       "date": "2026-07-18",

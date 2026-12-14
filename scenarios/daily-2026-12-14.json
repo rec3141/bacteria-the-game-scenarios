@@ -1,0 +1,264 @@
+{
+  "meta": {
+    "title": "Shrimp Shell Snow: Krill Molt Pulse Beneath the Scotia Sea Ice",
+    "date": "2026-12-14",
+    "lesson": "Every few days, a swarm of Antarctic krill (Euphausia superba) molts its old exoskeleton en masse, showering the water column beneath the pack ice with chitin-rich shed shells. This 'molt rain' is a sudden, patchy carbon pulse in an otherwise food-poor polar sea. Chitinolytic bacteria that can sense and swim toward the falling fragments (chemotaxis) and that carry strong chitinase (here played as a re-skinned carbohydrase, enzyme2) get first access to a feast that will dissolve and vanish within hours. The lesson: polar productivity is not steady, it arrives in short, intense pulses tied to animal behavior, and the microbes that win are the ones fastest to detect and exploit a pulse before it sinks past the photic layer and the cold slows everything down.",
+    "citation": "Based on studies of krill molting cycles and chitin flux in the Southern Ocean (e.g. Nicol 2006; chitin degradation by Antarctic bacterial isolates).",
+    "difficulty": "normal",
+    "realWorldBasis": "Antarctic krill (Euphausia superba) synchronous molting and chitin-driven bacterial succession, Scotia Sea under pack ice"
+  },
+  "env": {
+    "day.lengthSec": 260,
+    "day.latitude": -61,
+    "day.dayOfYear": 266,
+    "diel.tempBase": -1.5,
+    "diel.tempAmp": 1,
+    "diel.foodFloor": 0.25,
+    "diel.q10": 2.2,
+    "diel.q10RefC": 20,
+    "diel.waterNight.0": 3,
+    "diel.waterNight.1": 12,
+    "diel.waterNight.2": 26,
+    "diel.waterDay.0": 30,
+    "diel.waterDay.1": 70,
+    "diel.waterDay.2": 85,
+    "diel.lightGamma": 2.2,
+    "diel.twilight": 0.3,
+    "respirationBase": 0.75,
+    "substrate.count": 80,
+    "substrate.sizeMin": 26,
+    "substrate.sizeMax": 160,
+    "substrate.sizeExp": 1.9,
+    "substrate.lifeMin": 70,
+    "substrate.lifeMax": 160,
+    "substrate.dissolveTime": 6,
+    "substrate.bloomEvery": 0.35,
+    "substrate.driftMin": 5,
+    "substrate.driftMax": 14,
+    "substrate.minPerRes": 3,
+    "substrate.carveRate": 6,
+    "cell.chemoRange0": 420,
+    "cell.chemoRangePer": 180,
+    "cell.chemoBias": 1.3,
+    "cell.swimCost": 1,
+    "cell.uptake": 17,
+    "cell.cystBelow": 18,
+    "cell.cystMetab": 0.02,
+    "predator.count": 5,
+    "predator.wanderSpeed": 18,
+    "predator.chaseSpeed": 34,
+    "predator.senseRange": 150,
+    "predator.metabolism": 7,
+    "phage.greenCount": 14,
+    "phage.goldCount": 3,
+    "phage.goldMinDist": 700
+  },
+  "resources": [
+    {
+      "index": 0,
+      "label": "Krill Lipid Droplet",
+      "enzymeLabel": "Lipase",
+      "color": "#e8c468"
+    },
+    {
+      "index": 1,
+      "label": "Molt Tissue Scrap",
+      "enzymeLabel": "Protease",
+      "color": "#c97b63"
+    },
+    {
+      "index": 2,
+      "label": "Shed Chitin Shell",
+      "enzymeLabel": "Chitinase",
+      "color": "#d7e8e0"
+    }
+  ],
+  "particles": {
+    "shellFrag": {
+      "label": "Krill Exoskeleton Fragment",
+      "mix": [
+        1,
+        1,
+        8
+      ],
+      "shape": "shard",
+      "squash": 1,
+      "weight": 7
+    },
+    "tissueBit": {
+      "label": "Molt Tissue Bit",
+      "mix": [
+        2,
+        6,
+        1
+      ],
+      "shape": "aggregate",
+      "squash": 1,
+      "weight": 2
+    },
+    "lipidBead": {
+      "label": "Krill Oil Droplet",
+      "mix": [
+        7,
+        1,
+        1
+      ],
+      "shape": "ellipse",
+      "squash": 0.6,
+      "weight": 1
+    }
+  },
+  "actions": {
+    "enzyme0": {
+      "label": "Lipase",
+      "color": "#e8c468",
+      "weight": 2
+    },
+    "enzyme1": {
+      "label": "Protease",
+      "color": "#c97b63",
+      "weight": 3
+    },
+    "enzyme2": {
+      "label": "Chitinase",
+      "color": "#d7e8e0",
+      "weight": 7
+    },
+    "chemotaxis": {
+      "label": "Chitin Chemotaxis",
+      "color": "#9fd8c9",
+      "weight": 8
+    },
+    "antibiotic": {
+      "label": "Bacteriocin",
+      "color": "#b44c4c",
+      "weight": 3
+    },
+    "eps": {
+      "label": "Cold-Adapted EPS",
+      "color": "#6f8fae",
+      "weight": 4
+    },
+    "crispr": {
+      "label": "CRISPR Immunity",
+      "color": "#8a7fd1",
+      "weight": 3
+    },
+    "twitching": {
+      "label": "Twitching Pili",
+      "color": "#d6a34c",
+      "weight": 2
+    }
+  },
+  "organisms": {
+    "cells": [
+      {
+        "id": "founder",
+        "label": "Chitinolytic Pseudoalteromonas",
+        "color": "#cfe9df",
+        "genome": {
+          "enzLvl": [
+            1,
+            1,
+            3
+          ],
+          "chemoLevel": 2,
+          "antibiotic": 0,
+          "eps": 1,
+          "crispr": false,
+          "twitching": false
+        },
+        "immigrateWeight": 6
+      },
+      {
+        "id": "generalist",
+        "label": "Generalist Psychrophile",
+        "color": "#8fa9c2",
+        "genome": {
+          "enzLvl": [
+            1,
+            2,
+            1
+          ],
+          "chemoLevel": 1,
+          "antibiotic": 0,
+          "eps": 1,
+          "crispr": false,
+          "twitching": false
+        },
+        "immigrateWeight": 3
+      }
+    ],
+    "diatoms": [
+      {
+        "id": "iceAlga",
+        "label": "Fragilariopsis (ice alga)",
+        "color": "#7fae9a",
+        "form": "pennate",
+        "sizeUm": 35,
+        "chain": 4,
+        "count": 40,
+        "toxin": null
+      }
+    ]
+  },
+  "terrain": [
+    {
+      "at": "top",
+      "thickness": 180,
+      "color": "#d8ecef",
+      "label": "Pack Ice Underside",
+      "roughness": 0.5,
+      "porosity": 0.4,
+      "poreSize": 40,
+      "featureSize": 300,
+      "spires": 0.15,
+      "spireHeight": 150,
+      "spireWidth": 60,
+      "warp": 0.1
+    },
+    {
+      "at": "bottom",
+      "thickness": 60,
+      "color": "#8fa3ad",
+      "label": "Sinking Molt Debris Layer",
+      "roughness": 0.3,
+      "porosity": 0.15,
+      "poreSize": 20,
+      "featureSize": 200,
+      "warp": 0
+    }
+  ],
+  "column": {
+    "enabled": true,
+    "layers": [
+      {
+        "depth": 0,
+        "tempC": -1.8,
+        "salinity": 34,
+        "light": 0.6,
+        "nutrient": 0.3
+      },
+      {
+        "depth": 40,
+        "tempC": -1.6,
+        "salinity": 34.2,
+        "light": 0.3,
+        "nutrient": 0.5
+      },
+      {
+        "depth": 100,
+        "tempC": -1.3,
+        "salinity": 34.5,
+        "light": 0.05,
+        "nutrient": 0.7
+      }
+    ],
+    "thermocline": {
+      "depth": 50,
+      "sharpness": 0.4
+    }
+  },
+  "schema": "bacteria-scenario",
+  "version": 1
+}
