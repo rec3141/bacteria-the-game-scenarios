@@ -1,0 +1,250 @@
+{
+  "meta": {
+    "title": "Methane Elevator: Thioploca's Nitrate Commute on the Peru Shelf",
+    "date": "2026-12-15",
+    "lesson": "On the Peru-Chile shelf, giant sulfur bacteria like Thioploca and Thiomargarita live inside sheaths in the mud and vertically migrate between a nitrate-rich upper sediment layer and a sulfide-rich deeper layer, storing nitrate internally like a battery to oxidize sulfide when they shuttle back down. This scenario models that redox commute: a chemolithotrophic founder must stay within the narrow depth band where sulfide from below overlaps nitrate percolating from above, while oxygen-dependent grazers are scarce in the anoxic shelf water. The lesson is that chemosynthesis is not just 'near a vent' - it happens anywhere two opposing chemical gradients cross, and some microbes solve the mismatch between where their fuel and oxidant occur by physically moving between them.",
+    "citation": "Fossing et al. 1995, Nature - Thioploca nitrate storage and vertical migration, Peru shelf OMZ",
+    "difficulty": "hard",
+    "realWorldBasis": "Peru-Chile upwelling oxygen minimum zone shelf sediments, Thioploca/Thiomargarita nitrate-sulfide vertical migration"
+  },
+  "env": {
+    "day.latitude": -12,
+    "day.dayOfYear": 355,
+    "diel.tempBase": 13,
+    "diel.tempAmp": 1.5,
+    "diel.foodFloor": 0.5,
+    "diel.q10": 1.6,
+    "diel.waterNight.0": 3,
+    "diel.waterNight.1": 10,
+    "diel.waterNight.2": 14,
+    "diel.waterDay.0": 20,
+    "diel.waterDay.1": 48,
+    "diel.waterDay.2": 42,
+    "diel.lightGamma": 2.4,
+    "substrate.count": 70,
+    "substrate.sizeMin": 32,
+    "substrate.sizeMax": 170,
+    "substrate.lifeMin": 160,
+    "substrate.lifeMax": 340,
+    "substrate.driftMin": 4,
+    "substrate.driftMax": 9,
+    "cell.thrust": 14000,
+    "cell.dragRate": 75,
+    "cell.maxSpeed": 140,
+    "cell.swimCost": 0.9,
+    "cell.cystBelow": 20,
+    "cell.cystWake": 55,
+    "cell.chemoRange0": 420,
+    "cell.chemoRangePer": 180,
+    "cell.chemoBias": 1.3,
+    "respirationBase": 0.65,
+    "column.chemRate": 6.5,
+    "column.photoRate": 2,
+    "predator.count": 1,
+    "predator.wanderSpeed": 12,
+    "predator.chaseSpeed": 18,
+    "predator.senseRange": 100,
+    "predator.metabolism": 6,
+    "predator.minCount": 1,
+    "phage.greenCount": 10,
+    "phage.goldCount": 3,
+    "phage.goldMinDist": 500
+  },
+  "resources": [
+    {
+      "index": 0,
+      "label": "Sulfide-laced detritus",
+      "enzymeLabel": "Thiosulfate oxidase",
+      "color": "#8a6a3a"
+    },
+    {
+      "index": 1,
+      "label": "Microbial mat protein",
+      "enzymeLabel": "Protease",
+      "color": "#b08050"
+    },
+    {
+      "index": 2,
+      "label": "Diatom-ooze carbohydrate",
+      "enzymeLabel": "Carbohydrase",
+      "color": "#c9a86a"
+    }
+  ],
+  "particles": {
+    "sulfideFloc": {
+      "label": "Sulfide floc",
+      "mix": [
+        6,
+        2,
+        1
+      ],
+      "shape": "aggregate",
+      "weight": 6
+    },
+    "mudSnow": {
+      "label": "Organic mud snow",
+      "mix": [
+        2,
+        3,
+        3
+      ],
+      "shape": "shard",
+      "weight": 4
+    }
+  },
+  "actions": {
+    "enzyme0": {
+      "label": "Thiosulfate oxidase",
+      "color": "#d9b35c",
+      "weight": 7
+    },
+    "enzyme1": {
+      "label": "Protease",
+      "color": "#c97a4a",
+      "weight": 3
+    },
+    "enzyme2": {
+      "label": "Carbohydrase",
+      "color": "#e0c878",
+      "weight": 3
+    },
+    "chemotaxis": {
+      "label": "Redox-gradient taxis",
+      "color": "#5ac8c0",
+      "weight": 8
+    },
+    "antibiotic": {
+      "label": "Sulfide inhibitor",
+      "color": "#999999",
+      "weight": 1
+    },
+    "eps": {
+      "label": "Sheath mucilage",
+      "color": "#7a6a4a",
+      "weight": 5
+    },
+    "crispr": {
+      "label": "CRISPR immunity",
+      "color": "#5588cc",
+      "weight": 2
+    },
+    "twitching": {
+      "label": "Gliding filament motility",
+      "color": "#44aa88",
+      "weight": 4
+    }
+  },
+  "organisms": {
+    "cells": [
+      {
+        "id": "thioploca",
+        "label": "Thioploca filament",
+        "color": "#d9b35c",
+        "genome": {
+          "enzLvl": [
+            2,
+            1,
+            1
+          ],
+          "chemoLevel": 3,
+          "antibiotic": 0,
+          "eps": 2,
+          "crispr": false,
+          "twitching": true
+        },
+        "immigrateWeight": 6
+      },
+      {
+        "id": "thiomargarita",
+        "label": "Thiomargarita cell",
+        "color": "#e8d49a",
+        "genome": {
+          "enzLvl": [
+            3,
+            0,
+            1
+          ],
+          "chemoLevel": 2,
+          "antibiotic": 0,
+          "eps": 3,
+          "crispr": false,
+          "twitching": false
+        },
+        "immigrateWeight": 3
+      }
+    ],
+    "diatoms": [
+      {
+        "id": "shelfDiatom",
+        "label": "Upwelling diatom",
+        "color": "#7fae8c",
+        "form": "pennate",
+        "sizeUm": 40,
+        "chain": 4,
+        "count": 30,
+        "toxin": null
+      }
+    ]
+  },
+  "terrain": [
+    {
+      "at": "bottom",
+      "thickness": 260,
+      "color": "#4a3a2a",
+      "label": "Anoxic shelf mud",
+      "roughness": 0.4,
+      "porosity": 0.5,
+      "poreSize": 40,
+      "featureSize": 300,
+      "spires": 0,
+      "spireHeight": 0,
+      "spireWidth": 10,
+      "warp": 0.2
+    }
+  ],
+  "column": {
+    "enabled": true,
+    "layers": [
+      {
+        "depth": 0,
+        "tempC": 14,
+        "salinity": 35,
+        "light": 0.3,
+        "nutrient": 0.4
+      },
+      {
+        "depth": 0.4,
+        "tempC": 13.5,
+        "salinity": 35,
+        "light": 0.05,
+        "nutrient": 0.6
+      },
+      {
+        "depth": 0.75,
+        "tempC": 13,
+        "salinity": 35.2,
+        "light": 0,
+        "nutrient": 0.85
+      },
+      {
+        "depth": 1,
+        "tempC": 12.8,
+        "salinity": 35.3,
+        "light": 0,
+        "nutrient": 0.95
+      }
+    ],
+    "thermocline": {
+      "depth": 0.35,
+      "sharpness": 0.6
+    },
+    "chemical": {
+      "peakDepth": 0.85,
+      "spread": 0.22,
+      "strength": 0.9,
+      "color": "#88aa66"
+    }
+  },
+  "schema": "bacteria-scenario",
+  "version": 1
+}
