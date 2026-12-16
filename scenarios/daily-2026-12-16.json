@@ -1,0 +1,272 @@
+{
+  "meta": {
+    "title": "Sapelo Island Marsh: Diazotrophs of the Spartina Wrack Line",
+    "date": "2026-12-16",
+    "lesson": "At Sapelo Island, Georgia, dead Spartina alterniflora cordgrass piles into a fibrous wrack line at the high-tide mark. Its cellulose and lignin are nitrogen-poor, so the bacteria that colonize it (and diazotrophs in the anoxic mud beneath) must fix their own nitrogen from N2 gas to grow at all -- an energetically expensive trick only worth running when fixed nitrogen is scarce. Tides pulse the system: at high water the wrack is flooded, oxygen crashes, and sulfate reducers take over the mud; at low water the wrack dries and aerates. The lesson is resource stoichiometry: carbon is abundant here but nitrogen is the limiting currency, shaping who can even afford to show up.",
+    "citation": "Hollibaugh et al., marsh diazotroph studies, Sapelo Island GCE-LTER",
+    "difficulty": "normal",
+    "realWorldBasis": "Spartina wrack-line decomposition and nitrogen-fixing bacteria, Sapelo Island salt marsh, Georgia"
+  },
+  "env": {
+    "day.lengthSec": 260,
+    "day.latitude": 31,
+    "day.dayOfYear": 200,
+    "diel.tempBase": 27,
+    "diel.tempAmp": 6,
+    "diel.foodFloor": 0.3,
+    "diel.q10": 2.2,
+    "diel.waterNight.0": 10,
+    "diel.waterNight.1": 16,
+    "diel.waterNight.2": 14,
+    "diel.waterDay.0": 60,
+    "diel.waterDay.1": 72,
+    "diel.waterDay.2": 48,
+    "substrate.count": 70,
+    "substrate.sizeMin": 36,
+    "substrate.sizeMax": 190,
+    "substrate.sizeExp": 1.9,
+    "substrate.lifeMin": 220,
+    "substrate.lifeMax": 420,
+    "substrate.driftMin": 5,
+    "substrate.driftMax": 12,
+    "substrate.minPerRes": 3,
+    "respirationBase": 0.75,
+    "cell.genomeUpkeep": 0.08,
+    "cell.startEnergy": 95,
+    "cell.divideThreshold": 190,
+    "cell.chemoBias": 1.1,
+    "cell.cystBelow": 20,
+    "cell.cystWake": 55,
+    "enzyme.life": 7,
+    "enzyme.maxRadius": 28,
+    "predator.count": 3,
+    "predator.wanderSpeed": 18,
+    "predator.chaseSpeed": 30,
+    "predator.senseRange": 140,
+    "predator.metabolism": 8,
+    "phage.greenCount": 14,
+    "phage.goldCount": 3
+  },
+  "resources": [
+    {
+      "index": 0,
+      "label": "Wax-Cuticle Fragments",
+      "enzymeLabel": "Cutinase",
+      "color": "#8a7a3f"
+    },
+    {
+      "index": 1,
+      "label": "Root Exudate Protein",
+      "enzymeLabel": "Protease",
+      "color": "#b5694a"
+    },
+    {
+      "index": 2,
+      "label": "Cellulose/Lignin Fiber",
+      "enzymeLabel": "Cellulase",
+      "color": "#c9b36b"
+    }
+  ],
+  "particles": {
+    "fiber": {
+      "label": "Spartina Wrack Fiber",
+      "mix": [
+        0.15,
+        0.1,
+        0.75
+      ],
+      "shape": "shard",
+      "weight": 7
+    },
+    "rootbit": {
+      "label": "Decaying Root Fragment",
+      "mix": [
+        0.2,
+        0.55,
+        0.25
+      ],
+      "shape": "aggregate",
+      "weight": 4
+    },
+    "cuticle": {
+      "label": "Leaf Cuticle Flake",
+      "mix": [
+        0.55,
+        0.15,
+        0.3
+      ],
+      "shape": "ellipse",
+      "squash": 0.4,
+      "weight": 2
+    }
+  },
+  "actions": {
+    "enzyme0": {
+      "label": "Cutinase",
+      "color": "#8a7a3f",
+      "weight": 3
+    },
+    "enzyme1": {
+      "label": "Protease",
+      "color": "#b5694a",
+      "weight": 4
+    },
+    "enzyme2": {
+      "label": "Cellulase",
+      "color": "#c9b36b",
+      "weight": 7
+    },
+    "chemotaxis": {
+      "label": "N2-seeking taxis",
+      "color": "#7fd4a0",
+      "weight": 5
+    },
+    "antibiotic": {
+      "label": "Bacteriocin",
+      "color": "#c0392b",
+      "weight": 3
+    },
+    "eps": {
+      "label": "Mucoid Sheath",
+      "color": "#d6c97a",
+      "weight": 5
+    },
+    "crispr": {
+      "label": "CRISPR immunity",
+      "color": "#3498db",
+      "weight": 3
+    },
+    "twitching": {
+      "label": "Fiber-gripping pili",
+      "color": "#9b59b6",
+      "weight": 4
+    }
+  },
+  "organisms": {
+    "cells": [
+      {
+        "id": "diazo_founder",
+        "label": "Azotobacter-like Wrack Fixer",
+        "color": "#d6c97a",
+        "genome": {
+          "enzLvl": [
+            1,
+            1,
+            3
+          ],
+          "chemoLevel": 1,
+          "antibiotic": 0,
+          "eps": 2,
+          "crispr": false,
+          "twitching": true
+        },
+        "immigrateWeight": 6
+      },
+      {
+        "id": "sulfate_reducer",
+        "label": "Desulfovibrio-type Mud Dweller",
+        "color": "#7a4a6a",
+        "genome": {
+          "enzLvl": [
+            0,
+            2,
+            1
+          ],
+          "chemoLevel": 0,
+          "antibiotic": 1,
+          "eps": 1,
+          "crispr": false,
+          "twitching": false
+        },
+        "immigrateWeight": 3
+      },
+      {
+        "id": "copiotroph",
+        "label": "Fast Protein Scavenger",
+        "color": "#b5694a",
+        "genome": {
+          "enzLvl": [
+            1,
+            3,
+            1
+          ],
+          "chemoLevel": 2,
+          "antibiotic": 0,
+          "eps": 0,
+          "crispr": true,
+          "twitching": false
+        },
+        "immigrateWeight": 2
+      }
+    ]
+  },
+  "terrain": [
+    {
+      "at": "bottom",
+      "thickness": 160,
+      "color": "#4a3625",
+      "label": "Anoxic Marsh Mud",
+      "roughness": 0.55,
+      "porosity": 0.45,
+      "poreSize": 40,
+      "featureSize": 300,
+      "spires": 0,
+      "spireHeight": 0,
+      "spireWidth": 10,
+      "warp": 0.3
+    },
+    {
+      "at": "top",
+      "thickness": 90,
+      "color": "#9c8a52",
+      "label": "Floating Spartina Wrack Mat",
+      "roughness": 0.7,
+      "porosity": 0.35,
+      "poreSize": 60,
+      "featureSize": 220,
+      "spires": 0,
+      "spireHeight": 0,
+      "spireWidth": 10,
+      "warp": 0.65
+    }
+  ],
+  "column": {
+    "enabled": true,
+    "layers": [
+      {
+        "depth": 0,
+        "tempC": 29,
+        "salinity": 22,
+        "light": 1,
+        "nutrient": 0.3
+      },
+      {
+        "depth": 0.3,
+        "tempC": 28,
+        "salinity": 24,
+        "light": 0.6,
+        "nutrient": 0.5
+      },
+      {
+        "depth": 0.6,
+        "tempC": 26,
+        "salinity": 26,
+        "light": 0.15,
+        "nutrient": 0.75
+      },
+      {
+        "depth": 1,
+        "tempC": 24,
+        "salinity": 28,
+        "light": 0.02,
+        "nutrient": 0.9
+      }
+    ],
+    "thermocline": {
+      "depth": 0.5,
+      "sharpness": 0.4
+    }
+  },
+  "schema": "bacteria-scenario",
+  "version": 1
+}
