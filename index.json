@@ -1180,6 +1180,14 @@
       "file": "scenarios/daily-2026-12-16.json"
     },
     {
+      "id": "daily-2026-12-17",
+      "title": "Salp Highway: Pyrosome Chains and the Gelatinous Fast Lane",
+      "date": "2026-12-17",
+      "difficulty": "normal",
+      "realWorldBasis": "2014-2017 pyrosome (Pyrosoma atlanticum) swarm events, Oregon/Washington continental shelf",
+      "file": "scenarios/daily-2026-12-17.json"
+    },
+    {
       "id": "deepwater-horizon",
       "title": "Deepwater Horizon: the oil-eaters",
       "date": "2026-07-18",
