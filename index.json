@@ -1188,6 +1188,14 @@
       "file": "scenarios/daily-2026-12-17.json"
     },
     {
+      "id": "daily-2026-12-18",
+      "title": "Sippewissett Salt Marsh: Purple Bacteria in the Sediment Seam",
+      "date": "2026-12-18",
+      "difficulty": "hard",
+      "realWorldBasis": "Sippewissett Marsh, Woods Hole MA - classic site for purple/green sulfur bacteria studies in intertidal sulfidic sediment",
+      "file": "scenarios/daily-2026-12-18.json"
+    },
+    {
       "id": "deepwater-horizon",
       "title": "Deepwater Horizon: the oil-eaters",
       "date": "2026-07-18",
