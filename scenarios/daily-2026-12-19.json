@@ -1,0 +1,269 @@
+{
+  "meta": {
+    "title": "Danger Zone: Nitrogen Fixers of the Chesapeake Mahogany Tide",
+    "date": "2026-12-19",
+    "lesson": "In late summer the Chesapeake Bay sometimes turns reddish-brown with Cochlodinium/Margalefidinium-type dinoflagellate 'mahogany tides' that bloom on warm, nutrient-rich, stratified water. The bloom itself is not what kills: it is what happens after. As the surface patch dies off at dusk and overnight, heterotrophic bacteria explode onto the dead cells, respiration strips the last oxygen out of the pycnocline, and the bottom water goes hypoxic within hours. This level puts you in that bottom layer as a copiotrophic bacterium racing to exploit a falling pulse of algal carbohydrate and protein before oxygen-driven dormancy forces you to encyst. A toxin released only by dying diatom competitors drains the grazers, which thins predation right when the heterotroph bloom needs room to run.",
+    "citation": "Chesapeake Bay Program hypoxia monitoring; Harmful Algal Bloom (HAB) reports for Cochlodinium polykrikoides in mid-Atlantic estuaries",
+    "difficulty": "hard",
+    "realWorldBasis": "Chesapeake Bay summer mahogany-tide dinoflagellate bloom collapse and nocturnal hypoxia, mid-Atlantic USA"
+  },
+  "env": {
+    "day.lengthSec": 260,
+    "day.latitude": 37,
+    "day.dayOfYear": 220,
+    "diel.tempBase": 27,
+    "diel.tempAmp": 3,
+    "diel.foodFloor": 0.5,
+    "diel.grazeNight": 1.6,
+    "diel.lightGamma": 2.2,
+    "diel.q10": 2.4,
+    "diel.q10RefC": 20,
+    "diel.waterDay.0": 60,
+    "diel.waterDay.1": 70,
+    "diel.waterDay.2": 40,
+    "diel.waterNight.0": 10,
+    "diel.waterNight.1": 14,
+    "diel.waterNight.2": 8,
+    "substrate.count": 85,
+    "substrate.sizeMin": 28,
+    "substrate.sizeMax": 170,
+    "substrate.lifeMin": 70,
+    "substrate.lifeMax": 160,
+    "substrate.driftMin": 6,
+    "substrate.driftMax": 14,
+    "substrate.bloomEvery": 0.4,
+    "substrate.minPerRes": 3,
+    "respirationBase": 1.15,
+    "cell.cystBelow": 20,
+    "cell.cystWake": 50,
+    "cell.cystMetab": 0.03,
+    "cell.swimCost": 1.4,
+    "cell.chemoRange0": 340,
+    "cell.chemoBias": 1.1,
+    "predator.count": 3,
+    "predator.senseRange": 140,
+    "predator.metabolism": 12,
+    "predator.minCount": 1,
+    "predator.resistStep": 0.1,
+    "phage.greenCount": 14,
+    "phage.goldCount": 3,
+    "phage.goldMinDist": 600
+  },
+  "resources": [
+    {
+      "index": 0,
+      "label": "Dinoflagellate Lipid Body",
+      "enzymeLabel": "Lipase",
+      "color": "#8a4a2e"
+    },
+    {
+      "index": 1,
+      "label": "Dead Algal Protein Mat",
+      "enzymeLabel": "Protease",
+      "color": "#b5603a"
+    },
+    {
+      "index": 2,
+      "label": "Mucilage Carbohydrate",
+      "enzymeLabel": "Glycanase",
+      "color": "#c98b4a"
+    }
+  ],
+  "particles": {
+    "deadBloom": {
+      "label": "Dying Dinoflagellate Clump",
+      "mix": [
+        2,
+        2,
+        5
+      ],
+      "shape": "aggregate",
+      "weight": 6
+    },
+    "sinkingMat": {
+      "label": "Settling Algal Mat",
+      "mix": [
+        1,
+        4,
+        1
+      ],
+      "shape": "ellipse",
+      "squash": 0.6,
+      "weight": 4
+    },
+    "oilyCell": {
+      "label": "Lipid-Rich Dinospore",
+      "mix": [
+        5,
+        1,
+        1
+      ],
+      "shape": "shard",
+      "weight": 2
+    }
+  },
+  "actions": {
+    "enzyme0": {
+      "label": "Lipase Burst",
+      "color": "#8a4a2e",
+      "weight": 4
+    },
+    "enzyme1": {
+      "label": "Protease Burst",
+      "color": "#b5603a",
+      "weight": 5
+    },
+    "enzyme2": {
+      "label": "Glycanase Burst",
+      "color": "#c98b4a",
+      "weight": 6
+    },
+    "chemotaxis": {
+      "label": "Carbon Plume Tracking",
+      "color": "#d9a441",
+      "weight": 6
+    },
+    "antibiotic": {
+      "label": "Bacteriocin Volley",
+      "color": "#993333",
+      "weight": 3
+    },
+    "eps": {
+      "label": "Mucus Shelter",
+      "color": "#6b5033",
+      "weight": 3
+    },
+    "crispr": {
+      "label": "CRISPR Immunity",
+      "color": "#5588aa",
+      "weight": 2
+    },
+    "twitching": {
+      "label": "Mat Twitching",
+      "color": "#447744",
+      "weight": 3
+    }
+  },
+  "organisms": {
+    "cells": [
+      {
+        "id": "copio1",
+        "label": "Copiotrophic Hypoxia Opportunist",
+        "color": "#c17a3e",
+        "genome": {
+          "enzLvl": [
+            1,
+            2,
+            3
+          ],
+          "chemoLevel": 2,
+          "antibiotic": 1,
+          "eps": 1,
+          "crispr": false,
+          "twitching": false
+        },
+        "immigrateWeight": 6
+      },
+      {
+        "id": "sulfidic1",
+        "label": "Bottom-Water Sulfur Scavenger",
+        "color": "#7a5a8a",
+        "genome": {
+          "enzLvl": [
+            2,
+            1,
+            2
+          ],
+          "chemoLevel": 1,
+          "antibiotic": 0,
+          "eps": 2,
+          "crispr": false,
+          "twitching": false
+        },
+        "immigrateWeight": 3
+      }
+    ],
+    "diatoms": [
+      {
+        "id": "cochlo1",
+        "label": "Cochlodinium-type Bloom Cell",
+        "color": "#8c3a2a",
+        "form": "centric",
+        "sizeUm": 35,
+        "chain": 1,
+        "count": 70,
+        "toxin": {
+          "label": "Mahogany Tide Toxin",
+          "color": "#aa2222",
+          "radius": 60,
+          "potency": 40,
+          "life": 10
+        }
+      },
+      {
+        "id": "pennatemat1",
+        "label": "Benthic Pennate Diatom",
+        "color": "#5e7a4a",
+        "form": "pennate",
+        "sizeUm": 60,
+        "chain": 3,
+        "count": 20
+      }
+    ]
+  },
+  "terrain": [
+    {
+      "at": "bottom",
+      "thickness": 140,
+      "color": "#3a2e26",
+      "label": "Anoxic Bay Mud",
+      "roughness": 0.4,
+      "porosity": 0.35,
+      "poreSize": 30,
+      "featureSize": 200,
+      "spires": 0,
+      "spireHeight": 0,
+      "spireWidth": 10,
+      "warp": 0.1
+    }
+  ],
+  "column": {
+    "enabled": true,
+    "layers": [
+      {
+        "depth": 0,
+        "tempC": 29,
+        "salinity": 15,
+        "light": 1,
+        "nutrient": 0.6
+      },
+      {
+        "depth": 0.4,
+        "tempC": 27,
+        "salinity": 17,
+        "light": 0.5,
+        "nutrient": 0.8
+      },
+      {
+        "depth": 0.7,
+        "tempC": 24,
+        "salinity": 20,
+        "light": 0.1,
+        "nutrient": 0.9
+      },
+      {
+        "depth": 1,
+        "tempC": 22,
+        "salinity": 22,
+        "light": 0,
+        "nutrient": 1
+      }
+    ],
+    "thermocline": {
+      "depth": 0.5,
+      "sharpness": 0.75
+    }
+  },
+  "schema": "bacteria-scenario",
+  "version": 1
+}
