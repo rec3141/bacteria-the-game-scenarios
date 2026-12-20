@@ -1,0 +1,245 @@
+{
+  "meta": {
+    "title": "Fever Dream: Rhodoliths and the Marine Heatwave Microbiome",
+    "date": "2026-12-20",
+    "lesson": "Rhodolith beds are free-living coralline-algae nodules that carpet soft-bottom seafloor from the Mediterranean to the Gulf of California, forming structurally complex 'pink gravel' habitats. During marine heatwaves, the thin bacterial biofilm coating each nodule shifts from calcification-supporting symbionts toward opportunistic copiotrophs that attack the organic matrix once the alga is heat-stressed. This level stages that handoff: a founder population must digest the protein-rich mucus and carbohydrate-rich calcite matrix of a stressed rhodolith bed while warm, dim, nutrient-poor water throttles energy income and grazers become sluggish but phage pressure stays constant, mirroring how a thermal anomaly destabilizes a benthic microbiome that most people never notice is alive.",
+    "citation": "Based on rhodolith bed thermal stress studies, Mediterranean & Gulf of California maerl ecosystems (Basso et al.; Teichert et al.)",
+    "difficulty": "normal",
+    "realWorldBasis": "Rhodolith (maerl) bed microbiome shift during a marine heatwave, Gulf of California soft-bottom shelf, ~20-35m depth"
+  },
+  "env": {
+    "day.lengthSec": 260,
+    "day.latitude": 27,
+    "day.dayOfYear": 210,
+    "diel.tempBase": 29,
+    "diel.tempAmp": 3,
+    "diel.foodFloor": 0.3,
+    "diel.q10": 2.4,
+    "diel.waterDay.0": 40,
+    "diel.waterDay.1": 92,
+    "diel.waterDay.2": 70,
+    "diel.waterNight.0": 4,
+    "diel.waterNight.1": 14,
+    "diel.waterNight.2": 18,
+    "diel.grazeNight": 1.3,
+    "substrate.count": 74,
+    "substrate.sizeMin": 34,
+    "substrate.sizeMax": 170,
+    "substrate.lifeMin": 90,
+    "substrate.lifeMax": 220,
+    "substrate.minPerRes": 3,
+    "substrate.driftMin": 6,
+    "substrate.driftMax": 14,
+    "respirationBase": 1.05,
+    "cell.startEnergy": 100,
+    "cell.divideThreshold": 180,
+    "cell.cystBelow": 18,
+    "cell.cystWake": 50,
+    "predator.count": 3,
+    "predator.wanderSpeed": 18,
+    "predator.chaseSpeed": 30,
+    "predator.senseRange": 140,
+    "predator.metabolism": 8,
+    "phage.greenCount": 20,
+    "phage.goldCount": 4,
+    "phage.hostTolerance": 2,
+    "phage.adsorbBase": 0.32
+  },
+  "resources": [
+    {
+      "index": 0,
+      "label": "Algal Lipid Film",
+      "enzymeLabel": "Lipase",
+      "color": "#e07a9a"
+    },
+    {
+      "index": 1,
+      "label": "Mucus Protein Coat",
+      "enzymeLabel": "Protease",
+      "color": "#d94f70"
+    },
+    {
+      "index": 2,
+      "label": "Calcite-Organic Matrix",
+      "enzymeLabel": "Matrix Glycosidase",
+      "color": "#f0c6d4"
+    }
+  ],
+  "particles": {
+    "rhodolithNodule": {
+      "label": "Stressed Rhodolith Nodule",
+      "mix": [
+        0.15,
+        0.35,
+        0.5
+      ],
+      "shape": "aggregate",
+      "squash": 1,
+      "weight": 8
+    },
+    "mucusShred": {
+      "label": "Sloughed Mucus Shred",
+      "mix": [
+        0.1,
+        0.75,
+        0.15
+      ],
+      "shape": "shard",
+      "squash": 1,
+      "weight": 5
+    },
+    "bleachedFragment": {
+      "label": "Bleached Thallus Fragment",
+      "mix": [
+        0.2,
+        0.2,
+        0.6
+      ],
+      "shape": "ellipse",
+      "squash": 0.6,
+      "weight": 3
+    }
+  },
+  "actions": {
+    "enzyme0": {
+      "label": "Lipase Burst",
+      "color": "#e07a9a",
+      "weight": 4
+    },
+    "enzyme1": {
+      "label": "Protease Burst",
+      "color": "#d94f70",
+      "weight": 7
+    },
+    "enzyme2": {
+      "label": "Matrix Glycosidase Burst",
+      "color": "#f0c6d4",
+      "weight": 6
+    },
+    "chemotaxis": {
+      "label": "Mucus Chemotaxis",
+      "color": "#ff9fc1",
+      "weight": 6
+    },
+    "antibiotic": {
+      "label": "Bacteriocin Pulse",
+      "color": "#8a2850",
+      "weight": 4
+    },
+    "eps": {
+      "label": "Biofilm EPS",
+      "color": "#f5d9e3",
+      "weight": 5
+    },
+    "crispr": {
+      "label": "CRISPR Defense",
+      "color": "#c9436b",
+      "weight": 3
+    },
+    "twitching": {
+      "label": "Surface Twitching",
+      "color": "#b03a5c",
+      "weight": 4
+    }
+  },
+  "organisms": {
+    "cells": [
+      {
+        "id": "founder",
+        "label": "Opportunistic Rhodolith Copiotroph",
+        "color": "#d94f70",
+        "genome": {
+          "enzLvl": [
+            1,
+            3,
+            2
+          ],
+          "chemoLevel": 2,
+          "antibiotic": 1,
+          "eps": 1,
+          "crispr": false,
+          "twitching": true
+        },
+        "immigrateWeight": 6
+      },
+      {
+        "id": "symbiont",
+        "label": "Calcification-Supporting Symbiont",
+        "color": "#f0c6d4",
+        "genome": {
+          "enzLvl": [
+            0,
+            1,
+            3
+          ],
+          "chemoLevel": 1,
+          "antibiotic": 0,
+          "eps": 3,
+          "crispr": true,
+          "twitching": false
+        },
+        "immigrateWeight": 3
+      }
+    ],
+    "diatoms": [
+      {
+        "id": "epiphyticPennate",
+        "label": "Epiphytic Navicula on Nodule Surface",
+        "color": "#c9a86b",
+        "form": "pennate",
+        "sizeUm": 38,
+        "chain": 2,
+        "count": 40,
+        "toxin": null
+      }
+    ]
+  },
+  "terrain": [
+    {
+      "at": "bottom",
+      "thickness": 160,
+      "color": "#d9a9b8",
+      "label": "Rhodolith Gravel Bed",
+      "roughness": 0.7,
+      "porosity": 0.4,
+      "poreSize": 40,
+      "featureSize": 300,
+      "spires": 0.15,
+      "spireHeight": 90,
+      "spireWidth": 60,
+      "warp": 0.35
+    }
+  ],
+  "column": {
+    "enabled": true,
+    "layers": [
+      {
+        "depth": 0,
+        "tempC": 30,
+        "salinity": 35,
+        "light": 1,
+        "nutrient": 0.3
+      },
+      {
+        "depth": 0.5,
+        "tempC": 29,
+        "salinity": 35.5,
+        "light": 0.6,
+        "nutrient": 0.4
+      },
+      {
+        "depth": 1,
+        "tempC": 27,
+        "salinity": 36,
+        "light": 0.25,
+        "nutrient": 0.55
+      }
+    ],
+    "thermocline": {
+      "depth": 0.55,
+      "sharpness": 0.5
+    }
+  },
+  "schema": "bacteria-scenario",
+  "version": 1
+}
