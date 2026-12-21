@@ -1,0 +1,229 @@
+{
+  "meta": {
+    "title": "Red Snow Descent: Iron Bacteria of an Icelandic Lava Cave Pool",
+    "date": "2026-12-21",
+    "lesson": "Beneath Iceland's basaltic lava fields, meltwater seeps through cracked rock into permanently dark cave pools rich in dissolved ferrous iron (Fe2+) leached from the volcanic rock. Here neutrophilic iron-oxidizing bacteria (relatives of Gallionella and Leptothrix) make their living by stripping electrons from that iron, precipitating rust-orange Fe3+ oxyhydroxide veils as a byproduct right where their enzymes work. There is no sunlight and no vent-plume heat, just a slow, cold, mineral-rich trickle: a chemolithotroph economy running on iron instead of sulfide. Tiny protist grazers that drift in from surface meltwater struggle in the near-freezing, nutrient-thin water, so bacterial biomass accumulates into visible iron-mat filaments. The lesson: chemosynthesis does not require vent heat or sulfide; wherever a redox gradient persists in darkness, from deep cave pools to groundwater seeps, bacteria can build an entire food web on nothing but dissolved iron.",
+    "citation": "Educational synthesis inspired by iron-oxidizing bacterial mats in Icelandic lava tube/cave pools and basaltic groundwater seeps",
+    "difficulty": "hard",
+    "realWorldBasis": "Iron-oxidizing bacterial mats in basaltic lava-cave pools and groundwater seeps, Iceland"
+  },
+  "env": {
+    "day.lengthSec": 260,
+    "day.latitude": 64,
+    "day.dayOfYear": 355,
+    "diel.tempBase": 4,
+    "diel.tempAmp": 0.6,
+    "diel.foodFloor": 0.55,
+    "diel.q10": 2.4,
+    "diel.q10RefC": 10,
+    "diel.waterNight.0": 10,
+    "diel.waterNight.1": 6,
+    "diel.waterNight.2": 4,
+    "diel.waterDay.0": 60,
+    "diel.waterDay.1": 32,
+    "diel.waterDay.2": 18,
+    "diel.goldTint": 0.05,
+    "diel.lightGamma": 4,
+    "column.chemRate": 6.5,
+    "substrate.count": 70,
+    "substrate.sizeMin": 26,
+    "substrate.sizeMax": 150,
+    "substrate.lifeMin": 220,
+    "substrate.lifeMax": 420,
+    "substrate.driftMin": 3,
+    "substrate.driftMax": 8,
+    "respirationBase": 0.55,
+    "cell.cystBelow": 20,
+    "cell.cystMetab": 0.02,
+    "cell.cystWake": 50,
+    "predator.count": 2,
+    "predator.wanderSpeed": 12,
+    "predator.chaseSpeed": 20,
+    "predator.senseRange": 110,
+    "predator.metabolism": 7,
+    "predator.minCount": 1,
+    "predator.immigrateEvery": 16,
+    "phage.greenCount": 6,
+    "phage.goldCount": 2,
+    "phage.goldMinDist": 800
+  },
+  "particles": {
+    "ironFloc": {
+      "label": "Iron Oxyhydroxide Floc",
+      "mix": [
+        0.1,
+        0.2,
+        0.7
+      ],
+      "shape": "aggregate",
+      "weight": 6
+    },
+    "basaltSilt": {
+      "label": "Basalt Mineral Silt",
+      "mix": [
+        0.05,
+        0.15,
+        0.8
+      ],
+      "shape": "shard",
+      "weight": 3
+    },
+    "meltOrganics": {
+      "label": "Meltwater Organic Floc",
+      "mix": [
+        0.2,
+        0.5,
+        0.3
+      ],
+      "shape": "ellipse",
+      "squash": 0.6,
+      "weight": 2
+    }
+  },
+  "actions": {
+    "enzyme0": {
+      "label": "Lipase",
+      "color": "#8a6d3b",
+      "weight": 1
+    },
+    "enzyme1": {
+      "label": "Protease",
+      "color": "#b85c38",
+      "weight": 2
+    },
+    "enzyme2": {
+      "label": "Carbohydrase",
+      "color": "#6e7f6b",
+      "weight": 3
+    },
+    "chemotaxis": {
+      "label": "Iron Gradient Taxis",
+      "color": "#c9722a",
+      "weight": 6
+    },
+    "antibiotic": {
+      "label": "Siderophore Toxin",
+      "color": "#4a2e14",
+      "weight": 2
+    },
+    "eps": {
+      "label": "Rust Veil EPS",
+      "color": "#d98e4a",
+      "weight": 5
+    },
+    "crispr": {
+      "label": "CRISPR",
+      "color": "#999999",
+      "weight": 1
+    },
+    "twitching": {
+      "label": "Twitching Pili",
+      "color": "#777777",
+      "weight": 1
+    }
+  },
+  "organisms": {
+    "cells": [
+      {
+        "id": "gallionella_like",
+        "label": "Iron-Oxidizing Chemolithotroph",
+        "color": "#c9722a",
+        "genome": {
+          "enzLvl": [
+            0,
+            0,
+            1
+          ],
+          "chemoLevel": 3,
+          "antibiotic": 0,
+          "eps": 2,
+          "crispr": false,
+          "twitching": false
+        },
+        "immigrateWeight": 8
+      },
+      {
+        "id": "meltwater_heterotroph",
+        "label": "Meltwater Heterotroph",
+        "color": "#7f8c6e",
+        "genome": {
+          "enzLvl": [
+            1,
+            1,
+            2
+          ],
+          "chemoLevel": 0,
+          "antibiotic": 0,
+          "eps": 0,
+          "crispr": false,
+          "twitching": true
+        },
+        "immigrateWeight": 3
+      }
+    ]
+  },
+  "terrain": [
+    {
+      "at": "bottom",
+      "thickness": 300,
+      "color": "#3a2a20",
+      "label": "Basaltic Cave Floor",
+      "roughness": 0.7,
+      "porosity": 0.45,
+      "poreSize": 40,
+      "featureSize": 220,
+      "spires": 0.3,
+      "spireHeight": 260,
+      "spireWidth": 70,
+      "warp": 0.15
+    },
+    {
+      "at": "top",
+      "thickness": 120,
+      "color": "#241a14",
+      "label": "Lava Tube Ceiling",
+      "roughness": 0.5,
+      "porosity": 0.2,
+      "poreSize": 20,
+      "featureSize": 300,
+      "spires": 0.1,
+      "spireHeight": 100,
+      "spireWidth": 50,
+      "warp": 0.1
+    }
+  ],
+  "column": {
+    "enabled": true,
+    "layers": [
+      {
+        "depth": 0,
+        "tempC": 5,
+        "salinity": 0.5,
+        "light": 0,
+        "nutrient": 0.3
+      },
+      {
+        "depth": 0.5,
+        "tempC": 4,
+        "salinity": 0.5,
+        "light": 0,
+        "nutrient": 0.5
+      },
+      {
+        "depth": 1,
+        "tempC": 3.5,
+        "salinity": 1,
+        "light": 0,
+        "nutrient": 0.8
+      }
+    ],
+    "chemical": {
+      "peakDepth": 0.92,
+      "spread": 0.18,
+      "strength": 0.9,
+      "color": "#c9722a"
+    }
+  },
+  "schema": "bacteria-scenario",
+  "version": 1
+}
