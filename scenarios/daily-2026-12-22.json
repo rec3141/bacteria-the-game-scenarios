@@ -1,0 +1,275 @@
+{
+  "meta": {
+    "title": "Lake Vostok Accretion Ice: Subglacial Relics 4km Down",
+    "date": "2026-12-22",
+    "lesson": "Lake Vostok lies sealed beneath 4km of Antarctic ice, isolated from the atmosphere and sunlight for perhaps a million years. The accretion ice that freezes onto the lake's ceiling traps relic microbial cells from a dark, cold, high-pressure, nutrient-starved world. With no photosynthesis possible and almost no organic input, life here runs on an extremely slow, scavenging metabolism: cells persist for long periods in dormancy, wake only when they bump into the rare nutrient packet, and competition is sparse because food itself is scarce rather than contested. This scenario asks: how does a microbial community survive when energy income is close to zero for generation after generation?",
+    "citation": "Christner et al. 2006, 'Limnological conditions in Subglacial Lake Vostok'; Bulat 2016 review of Vostok accretion ice microbiology",
+    "difficulty": "hard",
+    "realWorldBasis": "Lake Vostok subglacial lake, East Antarctica, accretion ice zone ~3750m depth"
+  },
+  "env": {
+    "day.lengthSec": 320,
+    "day.latitude": -77,
+    "day.dayOfYear": 355,
+    "diel.tempBase": -3,
+    "diel.tempAmp": 0.5,
+    "diel.foodFloor": 0.6,
+    "diel.q10": 2.4,
+    "diel.q10RefC": 4,
+    "diel.waterNight.0": 3,
+    "diel.waterNight.1": 6,
+    "diel.waterNight.2": 14,
+    "diel.waterDay.0": 6,
+    "diel.waterDay.1": 12,
+    "diel.waterDay.2": 24,
+    "diel.lightGamma": 4,
+    "diel.twilight": 0.05,
+    "diel.goldTint": 0.03,
+    "respirationBase": 0.25,
+    "substrate.count": 46,
+    "substrate.sizeMin": 40,
+    "substrate.sizeMax": 220,
+    "substrate.sizeExp": 2.2,
+    "substrate.moteEnergy": 11,
+    "substrate.bloomEvery": 1.6,
+    "substrate.lifeMin": 400,
+    "substrate.lifeMax": 900,
+    "substrate.dissolveTime": 20,
+    "substrate.driftMin": 2,
+    "substrate.driftMax": 6,
+    "substrate.minPerRes": 3,
+    "cell.thrust": 9000,
+    "cell.dragRate": 60,
+    "cell.maxSpeed": 90,
+    "cell.swimCost": 0.5,
+    "cell.uptake": 8,
+    "cell.startEnergy": 70,
+    "cell.maxEnergy": 180,
+    "cell.divideThreshold": 150,
+    "cell.cystBelow": 30,
+    "cell.cystWake": 55,
+    "cell.cystMetab": 0.01,
+    "cell.cystReviveEnergy": 50,
+    "cell.cystDiffuse": 20,
+    "cell.runMin": 3,
+    "cell.runMax": 7,
+    "cell.tumbleTurn": 3.5,
+    "cell.genomeUpkeep": 0.03,
+    "cell.chemoRange0": 420,
+    "cell.chemoRangePer": 200,
+    "cell.chemoBias": 1.3,
+    "predator.count": 1,
+    "predator.wanderSpeed": 8,
+    "predator.chaseSpeed": 14,
+    "predator.senseRange": 80,
+    "predator.metabolism": 5,
+    "predator.minCount": 1,
+    "predator.reproCooldown": 30,
+    "predator.reproEnergy": 380,
+    "phage.greenCount": 3,
+    "phage.goldCount": 1,
+    "phage.goldMinDist": 1400,
+    "phage.life.0": 40,
+    "phage.life.1": 70,
+    "phage.latent.0": 24,
+    "phage.latent.1": 40
+  },
+  "resources": [
+    {
+      "index": 0,
+      "label": "Relic Lipid Flake",
+      "enzymeLabel": "Psychrophilic Lipase",
+      "color": "#7fa6b8"
+    },
+    {
+      "index": 1,
+      "label": "Fossil Protein Fragment",
+      "enzymeLabel": "Cold-Active Protease",
+      "color": "#b8a98f"
+    },
+    {
+      "index": 2,
+      "label": "Trace Glycan Speck",
+      "enzymeLabel": "Cryo-Glycosidase",
+      "color": "#cde3e8"
+    }
+  ],
+  "particles": {
+    "relicFlake": {
+      "label": "Ancient Lipid Mote",
+      "mix": [
+        5,
+        2,
+        1
+      ],
+      "shape": "shard",
+      "squash": 0.6,
+      "weight": 5
+    },
+    "fossilFrag": {
+      "label": "Fossil Protein Clump",
+      "mix": [
+        1,
+        4,
+        1
+      ],
+      "shape": "aggregate",
+      "weight": 3
+    },
+    "glycanSpeck": {
+      "label": "Glycan Dust",
+      "mix": [
+        1,
+        1,
+        3
+      ],
+      "shape": "ellipse",
+      "squash": 0.8,
+      "weight": 2
+    }
+  },
+  "actions": {
+    "enzyme0": {
+      "label": "Lipase Release",
+      "color": "#7fa6b8",
+      "weight": 5
+    },
+    "enzyme1": {
+      "label": "Protease Release",
+      "color": "#b8a98f",
+      "weight": 3
+    },
+    "enzyme2": {
+      "label": "Glycosidase Release",
+      "color": "#cde3e8",
+      "weight": 2
+    },
+    "chemotaxis": {
+      "label": "Gradient Drift",
+      "color": "#5588aa",
+      "weight": 6
+    },
+    "antibiotic": {
+      "label": "Bacteriocin Pulse",
+      "color": "#997799",
+      "weight": 1
+    },
+    "eps": {
+      "label": "Cryoprotective Slime",
+      "color": "#cfefff",
+      "weight": 4
+    },
+    "crispr": {
+      "label": "CRISPR Memory",
+      "color": "#ffffff",
+      "weight": 2
+    },
+    "twitching": {
+      "label": "Ice-Face Twitching",
+      "color": "#aabbcc",
+      "weight": 1
+    }
+  },
+  "organisms": {
+    "cells": [
+      {
+        "id": "relictus",
+        "label": "Subglacial Relict Bacterium",
+        "color": "#8fb3c7",
+        "genome": {
+          "enzLvl": [
+            3,
+            1,
+            2
+          ],
+          "chemoLevel": 2,
+          "antibiotic": 0,
+          "eps": 2,
+          "crispr": true,
+          "twitching": false
+        },
+        "immigrateWeight": 5
+      },
+      {
+        "id": "dormant_drifter",
+        "label": "Dormant Ice-Bound Cell",
+        "color": "#b7c9d3",
+        "genome": {
+          "enzLvl": [
+            1,
+            1,
+            3
+          ],
+          "chemoLevel": 1,
+          "antibiotic": 0,
+          "eps": 3,
+          "crispr": false,
+          "twitching": false
+        },
+        "immigrateWeight": 3
+      }
+    ]
+  },
+  "terrain": [
+    {
+      "at": "top",
+      "thickness": 500,
+      "color": "#d8ecf2",
+      "label": "Accretion Ice Ceiling",
+      "roughness": 0.3,
+      "porosity": 0.35,
+      "poreSize": 40,
+      "featureSize": 300,
+      "spires": 0.1,
+      "spireHeight": 150,
+      "spireWidth": 60,
+      "warp": 0.15
+    },
+    {
+      "at": "bottom",
+      "thickness": 120,
+      "color": "#2e3b42",
+      "label": "Lake Floor Sediment",
+      "roughness": 0.15,
+      "porosity": 0.2,
+      "poreSize": 20,
+      "featureSize": 400,
+      "spires": 0,
+      "spireHeight": 0,
+      "spireWidth": 10,
+      "warp": 0
+    }
+  ],
+  "column": {
+    "enabled": true,
+    "layers": [
+      {
+        "depth": 0,
+        "tempC": -3,
+        "salinity": 1,
+        "light": 0,
+        "nutrient": 0.15
+      },
+      {
+        "depth": 0.5,
+        "tempC": -2.5,
+        "salinity": 1,
+        "light": 0,
+        "nutrient": 0.1
+      },
+      {
+        "depth": 1,
+        "tempC": -2,
+        "salinity": 1,
+        "light": 0,
+        "nutrient": 0.08
+      }
+    ],
+    "thermocline": {
+      "depth": 0.6,
+      "sharpness": 0.1
+    }
+  },
+  "schema": "bacteria-scenario",
+  "version": 1
+}
