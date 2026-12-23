@@ -1228,6 +1228,14 @@
       "file": "scenarios/daily-2026-12-22.json"
     },
     {
+      "id": "daily-2026-12-23",
+      "title": "Chalk Cliffs at Noon: Coccolithophore Bloom of the English Channel",
+      "date": "2026-12-23",
+      "difficulty": "normal",
+      "realWorldBasis": "English Channel/Celtic Sea Emiliania huxleyi summer coccolithophore blooms and EhV viral termination",
+      "file": "scenarios/daily-2026-12-23.json"
+    },
+    {
       "id": "deepwater-horizon",
       "title": "Deepwater Horizon: the oil-eaters",
       "date": "2026-07-18",
