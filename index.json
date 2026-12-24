@@ -1236,6 +1236,14 @@
       "file": "scenarios/daily-2026-12-23.json"
     },
     {
+      "id": "daily-2026-12-24",
+      "title": "Deep Chill: Hydrate-Capped Microbes of the Siberian Shelf Lake",
+      "date": "2026-12-24",
+      "difficulty": "hard",
+      "realWorldBasis": "Siberian thermokarst thaw lakes releasing Pleistocene-age permafrost carbon",
+      "file": "scenarios/daily-2026-12-24.json"
+    },
+    {
       "id": "deepwater-horizon",
       "title": "Deepwater Horizon: the oil-eaters",
       "date": "2026-07-18",

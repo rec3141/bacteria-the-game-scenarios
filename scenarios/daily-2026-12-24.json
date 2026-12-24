@@ -1,0 +1,250 @@
+{
+  "meta": {
+    "title": "Deep Chill: Hydrate-Capped Microbes of the Siberian Shelf Lake",
+    "date": "2026-12-24",
+    "lesson": "This scenario is set in a Siberian thermokarst (thaw) lake where ancient permafrost carbon is suddenly released into cold water as the ground collapses. Psychrophilic bacteria must digest this freshly-thawed organic matter fast, before it sinks past them or the cold throttles their enzymes. The lesson: Q10 temperature scaling means metabolism and digestion both slow sharply in cold water, so psychrophiles survive by running many small, efficient enzyme bursts rather than big costly ones, and by going dormant (encysting) quickly when energy drops rather than wasting reserves swimming. The scattered food of different sizes represents the heterogeneous mix of ancient plant lipids, microbial protein, and cellulose fragments that thaw releases all at once.",
+    "citation": "Based on research on Siberian thermokarst lake carbon release and psychrophilic microbial communities (e.g. Kolyma lowland thaw lake studies).",
+    "difficulty": "hard",
+    "realWorldBasis": "Siberian thermokarst thaw lakes releasing Pleistocene-age permafrost carbon"
+  },
+  "env": {
+    "diel.tempBase": -2,
+    "diel.tempAmp": 1.5,
+    "diel.q10": 2.8,
+    "diel.q10RefC": 20,
+    "diel.foodFloor": 0.5,
+    "diel.waterNight.0": 3,
+    "diel.waterNight.1": 12,
+    "diel.waterNight.2": 18,
+    "diel.waterDay.0": 25,
+    "diel.waterDay.1": 55,
+    "diel.waterDay.2": 60,
+    "day.latitude": 68,
+    "day.dayOfYear": 265,
+    "day.lengthSec": 300,
+    "respirationBase": 0.55,
+    "cell.swimCost": 0.8,
+    "cell.cystBelow": 22,
+    "cell.cystWake": 38,
+    "cell.cystMetab": 0.02,
+    "cell.dragRate": 50,
+    "cell.maxSpeed": 180,
+    "cell.enzymeCooldown.0": 0.6,
+    "cell.enzymeCooldown.1": 1.4,
+    "cell.enzymeCost": 2.8,
+    "enzyme.life": 7,
+    "enzyme.maxRadius": 28,
+    "substrate.count": 80,
+    "substrate.sizeMin": 28,
+    "substrate.sizeMax": 180,
+    "substrate.lifeMin": 160,
+    "substrate.lifeMax": 340,
+    "substrate.driftMin": 5,
+    "substrate.driftMax": 10,
+    "substrate.minPerRes": 3,
+    "predator.count": 3,
+    "predator.wanderSpeed": 15,
+    "predator.chaseSpeed": 25,
+    "predator.metabolism": 6,
+    "predator.senseRange": 130,
+    "phage.greenCount": 10,
+    "phage.goldCount": 3
+  },
+  "resources": [
+    {
+      "index": 0,
+      "label": "Thawed Plant Lipid Globule",
+      "enzymeLabel": "Permafrost Lipase",
+      "color": "#8a6d3b"
+    },
+    {
+      "index": 1,
+      "label": "Ancient Microbial Protein Clump",
+      "enzymeLabel": "Cryo-Protease",
+      "color": "#b5651d"
+    },
+    {
+      "index": 2,
+      "label": "Cellulose Fragment",
+      "enzymeLabel": "Cold-Active Cellulase",
+      "color": "#6b8e23"
+    }
+  ],
+  "particles": {
+    "thawFlock": {
+      "label": "Thaw Carbon Flocs",
+      "mix": [
+        0.4,
+        0.2,
+        0.4
+      ],
+      "shape": "aggregate",
+      "weight": 6
+    },
+    "peatShard": {
+      "label": "Peat Shard",
+      "mix": [
+        0.1,
+        0.1,
+        0.8
+      ],
+      "shape": "shard",
+      "weight": 4
+    },
+    "microbialClump": {
+      "label": "Relic Microbial Clump",
+      "mix": [
+        0.2,
+        0.7,
+        0.1
+      ],
+      "shape": "ellipse",
+      "squash": 0.6,
+      "weight": 3
+    }
+  },
+  "actions": {
+    "enzyme0": {
+      "label": "Permafrost Lipase",
+      "color": "#c9a66b",
+      "weight": 6
+    },
+    "enzyme1": {
+      "label": "Cryo-Protease",
+      "color": "#d98236",
+      "weight": 4
+    },
+    "enzyme2": {
+      "label": "Cold-Active Cellulase",
+      "color": "#8faa3d",
+      "weight": 6
+    },
+    "chemotaxis": {
+      "label": "Carbon Plume Taxis",
+      "color": "#5ba3b0",
+      "weight": 5
+    },
+    "antibiotic": {
+      "label": "Psychrophile Bacteriocin",
+      "color": "#c04040",
+      "weight": 2
+    },
+    "eps": {
+      "label": "Cryoprotective Slime",
+      "color": "#d8e8f0",
+      "weight": 4
+    },
+    "crispr": {
+      "label": "Viral Defense",
+      "color": "#9070c0",
+      "weight": 2
+    },
+    "twitching": {
+      "label": "Floc Gripping",
+      "color": "#707070",
+      "weight": 3
+    }
+  },
+  "organisms": {
+    "cells": [
+      {
+        "id": "psychro1",
+        "label": "Thaw-Lake Psychrophile",
+        "color": "#7fa6b5",
+        "genome": {
+          "enzLvl": [
+            2,
+            1,
+            2
+          ],
+          "chemoLevel": 2,
+          "antibiotic": 0,
+          "eps": 2,
+          "crispr": false,
+          "twitching": false
+        },
+        "immigrateWeight": 6
+      },
+      {
+        "id": "relic1",
+        "label": "Relic Permafrost Bacterium",
+        "color": "#b08968",
+        "genome": {
+          "enzLvl": [
+            3,
+            2,
+            1
+          ],
+          "chemoLevel": 1,
+          "antibiotic": 0,
+          "eps": 1,
+          "crispr": false,
+          "twitching": false
+        },
+        "immigrateWeight": 3
+      }
+    ]
+  },
+  "column": {
+    "enabled": true,
+    "layers": [
+      {
+        "depth": 0,
+        "tempC": -1,
+        "salinity": 1,
+        "light": 0.5,
+        "nutrient": 0.4
+      },
+      {
+        "depth": 0.4,
+        "tempC": -2,
+        "salinity": 1,
+        "light": 0.2,
+        "nutrient": 0.7
+      },
+      {
+        "depth": 1,
+        "tempC": -3,
+        "salinity": 1,
+        "light": 0.02,
+        "nutrient": 0.9
+      }
+    ],
+    "thermocline": {
+      "depth": 0.4,
+      "sharpness": 0.5
+    }
+  },
+  "terrain": [
+    {
+      "at": "bottom",
+      "thickness": 150,
+      "color": "#4a3f33",
+      "label": "Thawed Permafrost Sediment",
+      "roughness": 0.6,
+      "porosity": 0.4,
+      "poreSize": 40,
+      "featureSize": 300,
+      "spires": 0,
+      "spireHeight": 0,
+      "spireWidth": 10,
+      "warp": 0.1
+    },
+    {
+      "at": "top",
+      "thickness": 60,
+      "color": "#cde3ea",
+      "label": "Thin Ice Skin",
+      "roughness": 0.3,
+      "porosity": 0.25,
+      "poreSize": 20,
+      "featureSize": 200,
+      "spires": 0,
+      "spireHeight": 0,
+      "spireWidth": 10,
+      "warp": 0
+    }
+  ],
+  "schema": "bacteria-scenario",
+  "version": 1
+}
