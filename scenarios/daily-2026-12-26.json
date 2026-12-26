@@ -1,0 +1,189 @@
+{
+  "actions": {
+    "enzyme0": {
+      "label": "Lipase (yolk-lipid digestion)",
+      "color": "#e8c547",
+      "weight": 6
+    },
+    "enzyme1": {
+      "label": "Protease (yolk-protein digestion)",
+      "color": "#d96a6a",
+      "weight": 7
+    },
+    "enzyme2": {
+      "label": "Chitinase (shell-membrane digestion)",
+      "color": "#7fc9a8",
+      "weight": 3
+    },
+    "chemotaxis": {
+      "label": "Lipid-plume taxis",
+      "color": "#f0e68c",
+      "weight": 5
+    },
+    "antibiotic": {
+      "label": "Bacteriocin burst",
+      "color": "#b565a7",
+      "weight": 3
+    },
+    "eps": {
+      "label": "Mucoid capsule",
+      "color": "#9aa7c7",
+      "weight": 3
+    },
+    "crispr": {
+      "label": "CRISPR immunity",
+      "color": "#6ecbf5",
+      "weight": 2
+    },
+    "twitching": {
+      "label": "Pilus twitching",
+      "color": "#c9b382",
+      "weight": 2
+    }
+  },
+  "column": {
+    "enabled": false
+  },
+  "env": {
+    "diel.tempBase": 22,
+    "diel.tempAmp": 4,
+    "diel.foodFloor": 0.5,
+    "diel.q10": 2.2,
+    "diel.waterDay.0": 30,
+    "diel.waterDay.1": 70,
+    "diel.waterDay.2": 60,
+    "diel.waterNight.0": 5,
+    "diel.waterNight.1": 12,
+    "diel.waterNight.2": 15,
+    "day.latitude": 39,
+    "day.dayOfYear": 150,
+    "day.lengthSec": 200,
+    "substrate.count": 95,
+    "substrate.sizeMin": 40,
+    "substrate.sizeMax": 220,
+    "substrate.sizeExp": 1.3,
+    "substrate.lifeMin": 90,
+    "substrate.lifeMax": 200,
+    "substrate.driftMin": 6,
+    "substrate.driftMax": 14,
+    "substrate.moteEnergy": 9,
+    "cell.uptake": 17,
+    "cell.swimCost": 1.4,
+    "cell.chemoBias": 1.3,
+    "cell.chemoRange0": 360,
+    "predator.count": 6,
+    "predator.senseRange": 200,
+    "predator.chaseSpeed": 55,
+    "predator.mealEnergy": 65,
+    "predator.minCount": 3,
+    "predator.immigratePerPrey": 0.06,
+    "phage.greenCount": 22,
+    "phage.burst.0": 5,
+    "phage.burst.1": 9,
+    "phage.adsorbBase": 0.33,
+    "respirationBase": 1
+  },
+  "meta": {
+    "title": "Danger at Dusk: Vibrio and the Horseshoe Crab Spawn",
+    "date": "2026-12-26",
+    "lesson": "Each spring new-moon high tide, Delaware Bay horseshoe crabs swarm the beach and bury hundreds of thousands of lipid-rich eggs in the sand. Many eggs get churned back to the surface by later waves, rupturing and flooding the swash zone with yolk lipid and protein. Copiotrophic bacteria like Vibrio and Pseudoalteromonas, normally scarce in the open water, explode in number within hours, riding the nutrient pulse exactly the way they do on a squid or whale fall but on a tidal clock instead of a sinking carcass. This level puts the player in that egg slick: the dominant food is lipid yolk, so a lipase-heavy founder genome is essential, protein digestion handles ruptured embryo tissue, and chitinase is only a minor contributor from crab cuticle fragments. The pulse is short and frantic, like the real tide window, so grazing shorebirds (high-metabolism protist grazers here) and phage predation hit the bloom hard before the tide turns and nutrients crash.",
+    "citation": "Based on studies of Vibrio/Pseudoalteromonas succession on horseshoe crab (Limulus polyphemus) egg strandings, Delaware Bay.",
+    "difficulty": "normal",
+    "realWorldBasis": "Delaware Bay horseshoe crab spawning pulse and Vibrio/Pseudoalteromonas egg-lipid bloom succession"
+  },
+  "organisms": {
+    "cells": [
+      {
+        "id": "vibrio_founder",
+        "label": "Vibrio alginolyticus-like colonizer",
+        "color": "#e8a23c",
+        "genome": {
+          "enzLvl": [
+            4,
+            3,
+            1
+          ],
+          "chemoLevel": 2,
+          "antibiotic": 0,
+          "eps": 1,
+          "crispr": false,
+          "twitching": true
+        },
+        "immigrateWeight": 8
+      },
+      {
+        "id": "pseudoalt_rival",
+        "label": "Pseudoalteromonas competitor",
+        "color": "#5aa0c9",
+        "genome": {
+          "enzLvl": [
+            2,
+            4,
+            2
+          ],
+          "chemoLevel": 1,
+          "antibiotic": 2,
+          "eps": 2,
+          "crispr": false,
+          "twitching": false
+        },
+        "immigrateWeight": 4
+      }
+    ]
+  },
+  "particles": {
+    "egg_yolk": {
+      "label": "Ruptured egg yolk droplet",
+      "mix": [
+        8,
+        2,
+        0
+      ],
+      "shape": "ellipse",
+      "squash": 0.7,
+      "weight": 7
+    },
+    "embryo_tissue": {
+      "label": "Torn embryo tissue",
+      "mix": [
+        3,
+        6,
+        1
+      ],
+      "shape": "aggregate",
+      "weight": 4
+    },
+    "shell_fragment": {
+      "label": "Crab cuticle fragment",
+      "mix": [
+        0,
+        1,
+        4
+      ],
+      "shape": "shard",
+      "weight": 2
+    }
+  },
+  "resources": [
+    {
+      "index": 0,
+      "label": "Yolk lipid",
+      "enzymeLabel": "Lipase",
+      "color": "#e8c547"
+    },
+    {
+      "index": 1,
+      "label": "Embryo protein",
+      "enzymeLabel": "Protease",
+      "color": "#d96a6a"
+    },
+    {
+      "index": 2,
+      "label": "Chitin cuticle",
+      "enzymeLabel": "Chitinase",
+      "color": "#7fc9a8"
+    }
+  ],
+  "schema": "bacteria-scenario",
+  "version": 1
+}
