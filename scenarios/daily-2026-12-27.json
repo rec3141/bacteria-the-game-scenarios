@@ -1,0 +1,271 @@
+{
+  "meta": {
+    "title": "Snow Algae and Glacier Ice Worms: The Pink-Red Bloom of Harding Icefield",
+    "date": "2026-12-27",
+    "lesson": "Each summer, alpine snowfields turn red-pink from blooms of Chlamydomonas nivalis and related cryophilic algae, whose carotenoid pigments shield their chlorophyll from intense UV and visible light at altitude while also darkening the snow, lowering its albedo and accelerating melt (the 'bioalbedo' feedback). The meltwater pockets these algae create become oases for heterotrophic bacteria living off algal exudate, while surrounding ice remains a harsh, nutrient-poor barrier. This level asks: can a bacterium exploit the thin organic halo an algal bloom leaves behind, fast enough to divide before the pocket refreezes or drains away, while cold slows every metabolic process to a crawl?",
+    "citation": "Hoham & Remias 2020, J. Phycol.; Lutz et al. 2016, Nat. Commun. (red snow bioalbedo)",
+    "difficulty": "hard",
+    "realWorldBasis": "Harding Icefield, Kenai Peninsula, Alaska - summer red/pink snow algae blooms (Chlamydomonas nivalis) and glacier-surface meltwater microbial communities"
+  },
+  "env": {
+    "day.lengthSec": 260,
+    "day.latitude": 60,
+    "day.dayOfYear": 190,
+    "diel.tempBase": 1,
+    "diel.tempAmp": 3,
+    "diel.foodFloor": 0.22,
+    "diel.q10": 2.4,
+    "diel.q10RefC": 20,
+    "diel.waterNight.0": 20,
+    "diel.waterNight.1": 10,
+    "diel.waterNight.2": 18,
+    "diel.waterDay.0": 170,
+    "diel.waterDay.1": 90,
+    "diel.waterDay.2": 110,
+    "diel.lightGamma": 1.4,
+    "diel.twilight": 0.3,
+    "respirationBase": 1.15,
+    "substrate.count": 68,
+    "substrate.sizeMin": 24,
+    "substrate.sizeMax": 150,
+    "substrate.sizeExp": 1.9,
+    "substrate.lifeMin": 70,
+    "substrate.lifeMax": 150,
+    "substrate.driftMin": 3,
+    "substrate.driftMax": 9,
+    "substrate.bloomEvery": 0.7,
+    "substrate.minPerRes": 3,
+    "cell.thrust": 15000,
+    "cell.dragRate": 75,
+    "cell.maxSpeed": 170,
+    "cell.swimCost": 1.5,
+    "cell.uptake": 11,
+    "cell.startEnergy": 95,
+    "cell.divideThreshold": 190,
+    "cell.cystBelow": 20,
+    "cell.cystWake": 55,
+    "cell.cystMetab": 0.02,
+    "cell.runMin": 1.2,
+    "cell.runMax": 2.4,
+    "cell.chemoRange0": 260,
+    "cell.chemoRangePer": 160,
+    "cell.chemoBias": 1.1,
+    "enzyme.life": 6.5,
+    "enzyme.maxRadius": 20,
+    "predator.count": 2,
+    "predator.wanderSpeed": 14,
+    "predator.chaseSpeed": 24,
+    "predator.senseRange": 110,
+    "predator.metabolism": 7,
+    "phage.greenCount": 10,
+    "phage.goldCount": 3,
+    "phage.goldMinDist": 550
+  },
+  "resources": [
+    {
+      "index": 0,
+      "label": "Algal lipid droplet",
+      "enzymeLabel": "Lipase (carotenoid-lipid cracker)",
+      "color": "#c23b5a"
+    },
+    {
+      "index": 1,
+      "label": "Exudate protein floc",
+      "enzymeLabel": "Protease",
+      "color": "#8b4a6b"
+    },
+    {
+      "index": 2,
+      "label": "Melt-pocket glycan",
+      "enzymeLabel": "Glycanase",
+      "color": "#e8a0b4"
+    }
+  ],
+  "particles": {
+    "lipidPocket": {
+      "label": "Red snow algal lipid pocket",
+      "mix": [
+        78,
+        10,
+        12
+      ],
+      "shape": "aggregate",
+      "squash": 1,
+      "weight": 7
+    },
+    "exudateFloc": {
+      "label": "Dissolved exudate floc",
+      "mix": [
+        15,
+        55,
+        30
+      ],
+      "shape": "shard",
+      "squash": 0.6,
+      "weight": 4
+    },
+    "glycanSlush": {
+      "label": "Meltwater glycan slush",
+      "mix": [
+        20,
+        15,
+        65
+      ],
+      "shape": "ellipse",
+      "squash": 0.4,
+      "weight": 3
+    }
+  },
+  "actions": {
+    "enzyme0": {
+      "label": "Carotenoid-lipase burst",
+      "color": "#c23b5a",
+      "weight": 7
+    },
+    "enzyme1": {
+      "label": "Protease burst",
+      "color": "#8b4a6b",
+      "weight": 3
+    },
+    "enzyme2": {
+      "label": "Glycanase burst",
+      "color": "#e8a0b4",
+      "weight": 3
+    },
+    "chemotaxis": {
+      "label": "Taxis toward pink bloom",
+      "color": "#ff6fa0",
+      "weight": 6
+    },
+    "antibiotic": {
+      "label": "Bacteriocin spray",
+      "color": "#7a5c8f",
+      "weight": 2
+    },
+    "eps": {
+      "label": "Cryoprotective EPS sheath",
+      "color": "#d9e8ee",
+      "weight": 5
+    },
+    "crispr": {
+      "label": "CRISPR immunity",
+      "color": "#9fd3e0",
+      "weight": 3
+    },
+    "twitching": {
+      "label": "Surface twitching on ice grains",
+      "color": "#b98ca0",
+      "weight": 4
+    }
+  },
+  "organisms": {
+    "cells": [
+      {
+        "id": "founder",
+        "label": "Glacier meltwater heterotroph",
+        "color": "#c23b5a",
+        "genome": {
+          "enzLvl": [
+            3,
+            1,
+            1
+          ],
+          "chemoLevel": 2,
+          "antibiotic": 0,
+          "eps": 1,
+          "crispr": false,
+          "twitching": true
+        },
+        "immigrateWeight": 6
+      },
+      {
+        "id": "rival",
+        "label": "Cold-adapted Pseudomonas generalist",
+        "color": "#7a9ec2",
+        "genome": {
+          "enzLvl": [
+            1,
+            2,
+            2
+          ],
+          "chemoLevel": 1,
+          "antibiotic": 1,
+          "eps": 2,
+          "crispr": false,
+          "twitching": false
+        },
+        "immigrateWeight": 3
+      }
+    ],
+    "diatoms": []
+  },
+  "terrain": [
+    {
+      "at": "top",
+      "thickness": 260,
+      "color": "#f3e3e8",
+      "label": "Red snow surface layer (Chlamydomonas bloom)",
+      "roughness": 0.55,
+      "porosity": 0.4,
+      "poreSize": 40,
+      "featureSize": 300,
+      "spires": 0,
+      "spireHeight": 0,
+      "spireWidth": 10,
+      "warp": 0.15
+    },
+    {
+      "at": "bottom",
+      "thickness": 140,
+      "color": "#dfeef5",
+      "label": "Compacted firn/glacier ice",
+      "roughness": 0.3,
+      "porosity": 0.25,
+      "poreSize": 18,
+      "featureSize": 220,
+      "spires": 0.1,
+      "spireHeight": 90,
+      "spireWidth": 40,
+      "warp": 0.05
+    }
+  ],
+  "column": {
+    "enabled": true,
+    "layers": [
+      {
+        "depth": 0,
+        "tempC": 2,
+        "salinity": 0,
+        "light": 1,
+        "nutrient": 0.5
+      },
+      {
+        "depth": 0.3,
+        "tempC": 0.5,
+        "salinity": 0,
+        "light": 0.7,
+        "nutrient": 0.35
+      },
+      {
+        "depth": 0.6,
+        "tempC": -0.5,
+        "salinity": 0,
+        "light": 0.3,
+        "nutrient": 0.2
+      },
+      {
+        "depth": 1,
+        "tempC": -2,
+        "salinity": 0,
+        "light": 0.05,
+        "nutrient": 0.08
+      }
+    ],
+    "thermocline": {
+      "depth": 0.4,
+      "sharpness": 0.6
+    }
+  },
+  "schema": "bacteria-scenario",
+  "version": 1
+}

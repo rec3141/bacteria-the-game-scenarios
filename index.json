@@ -1260,6 +1260,14 @@
       "file": "scenarios/daily-2026-12-26.json"
     },
     {
+      "id": "daily-2026-12-27",
+      "title": "Snow Algae and Glacier Ice Worms: The Pink-Red Bloom of Harding Icefield",
+      "date": "2026-12-27",
+      "difficulty": "hard",
+      "realWorldBasis": "Harding Icefield, Kenai Peninsula, Alaska - summer red/pink snow algae blooms (Chlamydomonas nivalis) and glacier-surface meltwater microbial communities",
+      "file": "scenarios/daily-2026-12-27.json"
+    },
+    {
       "id": "deepwater-horizon",
       "title": "Deepwater Horizon: the oil-eaters",
       "date": "2026-07-18",
