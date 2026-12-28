@@ -1268,6 +1268,14 @@
       "file": "scenarios/daily-2026-12-27.json"
     },
     {
+      "id": "daily-2026-12-28",
+      "title": "Phycosphere Overlap: Purple Bacteria of a Flooded Mangrove Peat Crack",
+      "date": "2026-12-28",
+      "difficulty": "hard",
+      "realWorldBasis": "Purple sulfur bacteria stratifying at the light-sulfide overlap in mangrove peat cracks, tropical estuarine root zones",
+      "file": "scenarios/daily-2026-12-28.json"
+    },
+    {
       "id": "deepwater-horizon",
       "title": "Deepwater Horizon: the oil-eaters",
       "date": "2026-07-18",

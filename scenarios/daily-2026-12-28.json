@@ -1,0 +1,233 @@
+{
+  "meta": {
+    "title": "Phycosphere Overlap: Purple Bacteria of a Flooded Mangrove Peat Crack",
+    "date": "2026-12-28",
+    "lesson": "In cracked, waterlogged mangrove peat, sulfate reducers generate sulfide in the anoxic depths while a thin lens of filtered sunlight still reaches a few centimetres down through tannin-stained water. Where those two bands overlap, anoxygenic purple sulfur bacteria thrive: they photosynthesize using sulfide as an electron donor instead of water, needing both light and sulfide at once. Too shallow and sulfide runs out; too deep and light does. This scenario asks you to find and hold that narrow band, balancing a phototroph-chemolithotroph budget against tidal nutrient pulses and peat structure that traps sulfide near the bottom.",
+    "citation": "Fenchel & Bland (1988); Risgaard-Petersen et al. mangrove peat sulfur cycling studies",
+    "difficulty": "hard",
+    "realWorldBasis": "Purple sulfur bacteria stratifying at the light-sulfide overlap in mangrove peat cracks, tropical estuarine root zones"
+  },
+  "env": {
+    "day.lengthSec": 260,
+    "day.latitude": 9,
+    "day.dayOfYear": 172,
+    "diel.tempBase": 28,
+    "diel.tempAmp": 3,
+    "diel.foodFloor": 0.4,
+    "diel.waterDay.0": 40,
+    "diel.waterDay.1": 55,
+    "diel.waterDay.2": 30,
+    "diel.waterNight.0": 4,
+    "diel.waterNight.1": 10,
+    "diel.waterNight.2": 6,
+    "diel.q10": 2.3,
+    "diel.q10RefC": 28,
+    "substrate.count": 80,
+    "substrate.sizeMin": 28,
+    "substrate.sizeMax": 160,
+    "substrate.lifeMin": 90,
+    "substrate.lifeMax": 220,
+    "substrate.driftMin": 4,
+    "substrate.driftMax": 10,
+    "column.chemRate": 6.5,
+    "column.photoRate": 5,
+    "respirationBase": 0.75,
+    "cell.startEnergy": 95,
+    "cell.divideThreshold": 160,
+    "cell.cystBelow": 18,
+    "cell.cystWake": 50,
+    "predator.count": 2,
+    "predator.senseRange": 130,
+    "predator.wanderSpeed": 16,
+    "predator.chaseSpeed": 28,
+    "predator.metabolism": 8,
+    "phage.greenCount": 10,
+    "phage.goldCount": 3
+  },
+  "resources": [
+    {
+      "index": 0,
+      "label": "Peat Lipid Flecks",
+      "enzymeLabel": "Lipase",
+      "color": "#4a3a22"
+    },
+    {
+      "index": 1,
+      "label": "Root Detritus Protein",
+      "enzymeLabel": "Protease",
+      "color": "#7a5a3a"
+    },
+    {
+      "index": 2,
+      "label": "Decayed Leaf Carbohydrate",
+      "enzymeLabel": "Glycosidase",
+      "color": "#8a6a2a"
+    }
+  ],
+  "particles": {
+    "detritus": {
+      "label": "Peat Detritus Clump",
+      "mix": [
+        0.3,
+        0.3,
+        0.4
+      ],
+      "shape": "aggregate",
+      "weight": 6
+    },
+    "rootFiber": {
+      "label": "Mangrove Root Fiber",
+      "mix": [
+        0.1,
+        0.2,
+        0.7
+      ],
+      "shape": "shard",
+      "weight": 4
+    }
+  },
+  "actions": {
+    "enzyme0": {
+      "label": "Lipase Release",
+      "color": "#b8945a",
+      "weight": 3
+    },
+    "enzyme1": {
+      "label": "Protease Release",
+      "color": "#c47a4a",
+      "weight": 3
+    },
+    "enzyme2": {
+      "label": "Glycosidase Release",
+      "color": "#d4a83a",
+      "weight": 4
+    },
+    "chemotaxis": {
+      "label": "Sulfide/Light Taxis",
+      "color": "#aa3388",
+      "weight": 6
+    },
+    "antibiotic": {
+      "label": "Bacteriocin Pulse",
+      "color": "#993355",
+      "weight": 2
+    },
+    "eps": {
+      "label": "Peat Mucus Sheath",
+      "color": "#5a4a2a",
+      "weight": 3
+    },
+    "crispr": {
+      "label": "Phage Immunity",
+      "color": "#336699",
+      "weight": 2
+    },
+    "twitching": {
+      "label": "Peat Crack Gliding",
+      "color": "#7a6a3a",
+      "weight": 3
+    }
+  },
+  "organisms": {
+    "cells": [
+      {
+        "id": "purpleS",
+        "label": "Purple Sulfur Bacterium",
+        "color": "#993399",
+        "genome": {
+          "enzLvl": [
+            0,
+            0,
+            1
+          ],
+          "chemoLevel": 2,
+          "antibiotic": 0,
+          "eps": 1,
+          "crispr": false,
+          "twitching": false,
+          "phototroph": true,
+          "chemolithotroph": true
+        },
+        "immigrateWeight": 5
+      },
+      {
+        "id": "heteroDecomposer",
+        "label": "Peat Heterotroph",
+        "color": "#7a5a3a",
+        "genome": {
+          "enzLvl": [
+            2,
+            2,
+            3
+          ],
+          "chemoLevel": 1,
+          "antibiotic": 1,
+          "eps": 1,
+          "crispr": false,
+          "twitching": true
+        },
+        "immigrateWeight": 4
+      }
+    ]
+  },
+  "terrain": [
+    {
+      "at": "bottom",
+      "thickness": 420,
+      "color": "#3a2a18",
+      "label": "Mangrove Peat Floor",
+      "roughness": 0.65,
+      "porosity": 0.45,
+      "poreSize": 40,
+      "featureSize": 300,
+      "spires": 0.15,
+      "spireHeight": 150,
+      "spireWidth": 60,
+      "warp": 0.6
+    }
+  ],
+  "column": {
+    "layers": [
+      {
+        "depth": 0,
+        "tempC": 29,
+        "salinity": 22,
+        "light": 0.9,
+        "nutrient": 0.5
+      },
+      {
+        "depth": 0.3,
+        "tempC": 28.5,
+        "salinity": 24,
+        "light": 0.45,
+        "nutrient": 0.6
+      },
+      {
+        "depth": 0.6,
+        "tempC": 27.5,
+        "salinity": 26,
+        "light": 0.15,
+        "nutrient": 0.75
+      },
+      {
+        "depth": 1,
+        "tempC": 26.5,
+        "salinity": 28,
+        "light": 0.02,
+        "nutrient": 0.9
+      }
+    ],
+    "thermocline": {
+      "depth": 0.5,
+      "sharpness": 0.4
+    },
+    "chemical": {
+      "peakDepth": 0.65,
+      "spread": 0.18,
+      "strength": 0.85,
+      "color": "#5a8844"
+    }
+  },
+  "schema": "bacteria-scenario",
+  "version": 1
+}
