@@ -1,0 +1,241 @@
+{
+  "meta": {
+    "title": "Snowdrift Fuel: Lipid Scavengers of a North Sea Herring Spawn",
+    "date": "2026-12-30",
+    "lesson": "Every winter, herring spawn in dense beds on gravel banks of the southern North Sea, shedding enormous quantities of lipid-rich roe. Much of it drifts free and sinks as a pulse of fatty 'roe snow.' This single-class, oil-dense food event selects hard for lipolytic specialists: bacteria with strong lipases (here, enzyme0 re-skinned as 'yolk lipase') that can crack open fat droplets fast, out-competing protein and starch specialists that have nothing to work with. The lesson is resource specialization under a pulse disturbance: when a habitat is flooded with one macromolecule class, genomes narrow around the enzyme that unlocks it, and a founder lacking that enzyme starves even in a 'rich' sea. Cold shelf water (6C) slows every rate via Q10, so the race to the roe is a patient one, but the reward (energy-dense lipid) is worth the wait. Diatom chains sharing the gravel contribute incidental background carbon via exudate, and a few protist grazers patrol the bank picking off both bacteria and loose roe droplets.",
+    "citation": "Educational synthesis; herring (Clupea harengus) spawn ecology, North Sea gravel banks (Downs/Buchan stocks)",
+    "difficulty": "normal",
+    "realWorldBasis": "North Sea herring (Clupea harengus) winter spawning on gravel banks and associated lipid-rich 'roe snow' microbial colonization"
+  },
+  "env": {
+    "diel.tempBase": 6,
+    "diel.tempAmp": 2,
+    "diel.q10": 2,
+    "diel.q10RefC": 20,
+    "diel.foodFloor": 0.4,
+    "day.latitude": 54,
+    "day.dayOfYear": 355,
+    "day.lengthSec": 260,
+    "substrate.count": 80,
+    "substrate.sizeMin": 36,
+    "substrate.sizeMax": 180,
+    "substrate.sizeExp": 1.3,
+    "substrate.lifeMin": 150,
+    "substrate.lifeMax": 280,
+    "substrate.driftMin": 6,
+    "substrate.driftMax": 14,
+    "substrate.moteEnergy": 9,
+    "cell.enzymeCost": 3.5,
+    "enzyme.maxRadius": 28,
+    "enzyme.life": 6,
+    "cell.uptake": 16,
+    "cell.startEnergy": 120,
+    "cell.divideThreshold": 185,
+    "respirationBase": 0.75,
+    "predator.count": 5,
+    "predator.senseRange": 150,
+    "predator.wanderSpeed": 18,
+    "predator.chaseSpeed": 32,
+    "diel.waterNight.0": 3,
+    "diel.waterNight.1": 11,
+    "diel.waterNight.2": 26,
+    "diel.waterDay.0": 22,
+    "diel.waterDay.1": 70,
+    "diel.waterDay.2": 80
+  },
+  "resources": [
+    {
+      "index": 0,
+      "label": "Herring Roe Droplet",
+      "enzymeLabel": "Yolk Lipase",
+      "color": "#f2b341"
+    },
+    {
+      "index": 1,
+      "label": "Fish Tissue Shred",
+      "enzymeLabel": "Protease",
+      "color": "#c75c5c"
+    },
+    {
+      "index": 2,
+      "label": "Gravel Biofilm Starch",
+      "enzymeLabel": "Amylase",
+      "color": "#8fae6b"
+    }
+  ],
+  "particles": {
+    "roeDroplet": {
+      "label": "Roe Snow Clump",
+      "mix": [
+        85,
+        10,
+        5
+      ],
+      "shape": "aggregate",
+      "weight": 7
+    },
+    "tissueShred": {
+      "label": "Spawn Debris Shred",
+      "mix": [
+        15,
+        70,
+        15
+      ],
+      "shape": "shard",
+      "weight": 2
+    },
+    "biofilmFleck": {
+      "label": "Gravel Biofilm Fleck",
+      "mix": [
+        10,
+        10,
+        80
+      ],
+      "shape": "ellipse",
+      "squash": 0.6,
+      "weight": 1
+    }
+  },
+  "actions": {
+    "enzyme0": {
+      "label": "Yolk Lipase",
+      "color": "#f2b341",
+      "weight": 8
+    },
+    "enzyme1": {
+      "label": "Protease",
+      "color": "#c75c5c",
+      "weight": 3
+    },
+    "enzyme2": {
+      "label": "Amylase",
+      "color": "#8fae6b",
+      "weight": 2
+    },
+    "chemotaxis": {
+      "label": "Roe-Seeking Taxis",
+      "color": "#e8d36a",
+      "weight": 6
+    },
+    "antibiotic": {
+      "label": "Bacteriocin Burst",
+      "color": "#9e4fb0",
+      "weight": 2
+    },
+    "eps": {
+      "label": "Mucoid Shield",
+      "color": "#7fc8c0",
+      "weight": 3
+    },
+    "crispr": {
+      "label": "Phage Immunity",
+      "color": "#5a8fd6",
+      "weight": 2
+    },
+    "twitching": {
+      "label": "Gravel Twitching",
+      "color": "#d68f5a",
+      "weight": 2
+    }
+  },
+  "organisms": {
+    "cells": [
+      {
+        "id": "lipovorax",
+        "label": "Lipovorax roensis (roe lipase specialist)",
+        "color": "#f2b341",
+        "genome": {
+          "enzLvl": [
+            4,
+            1,
+            1
+          ],
+          "chemoLevel": 2,
+          "antibiotic": 0,
+          "eps": 1,
+          "crispr": false,
+          "twitching": false
+        },
+        "immigrateWeight": 8
+      },
+      {
+        "id": "generalist",
+        "label": "Pseudoalteromonas sp. (generalist drifter)",
+        "color": "#8fae6b",
+        "genome": {
+          "enzLvl": [
+            1,
+            1,
+            2
+          ],
+          "chemoLevel": 1,
+          "antibiotic": 0,
+          "eps": 0,
+          "crispr": false,
+          "twitching": false
+        },
+        "immigrateWeight": 3
+      }
+    ],
+    "diatoms": [
+      {
+        "id": "fragilaria_gravel",
+        "label": "Fragilaria chain on gravel",
+        "color": "#a8d8d0",
+        "form": "pennate",
+        "sizeUm": 45,
+        "chain": 6,
+        "count": 30,
+        "toxin": null
+      }
+    ]
+  },
+  "terrain": [
+    {
+      "at": "bottom",
+      "thickness": 140,
+      "color": "#8a8578",
+      "label": "Spawning Gravel Bank",
+      "roughness": 0.55,
+      "porosity": 0.25,
+      "poreSize": 30,
+      "featureSize": 300,
+      "spires": 0,
+      "spireHeight": 0,
+      "spireWidth": 40,
+      "warp": 0.1
+    }
+  ],
+  "column": {
+    "enabled": true,
+    "layers": [
+      {
+        "depth": 0,
+        "tempC": 7,
+        "salinity": 34,
+        "light": 0.55,
+        "nutrient": 0.4
+      },
+      {
+        "depth": 0.5,
+        "tempC": 6.5,
+        "salinity": 34.5,
+        "light": 0.3,
+        "nutrient": 0.6
+      },
+      {
+        "depth": 1,
+        "tempC": 6,
+        "salinity": 35,
+        "light": 0.08,
+        "nutrient": 0.85
+      }
+    ],
+    "thermocline": {
+      "depth": 0.6,
+      "sharpness": 0.3
+    }
+  },
+  "schema": "bacteria-scenario",
+  "version": 1
+}
