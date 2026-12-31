@@ -1,0 +1,258 @@
+{
+  "actions": {
+    "enzyme0": {
+      "label": "Alkane hydroxylase",
+      "color": "#d98c3d",
+      "weight": 6
+    },
+    "enzyme1": {
+      "label": "Protease",
+      "color": "#c75b5b",
+      "weight": 3
+    },
+    "enzyme2": {
+      "label": "Chitinase",
+      "color": "#5bc79a",
+      "weight": 2
+    },
+    "chemotaxis": {
+      "label": "Chemotaxis toward sulfide plume",
+      "color": "#8ecae6",
+      "weight": 5
+    },
+    "antibiotic": {
+      "label": "Bacteriocin burst",
+      "color": "#b05fd4",
+      "weight": 3
+    },
+    "eps": {
+      "label": "Biofilm slime",
+      "color": "#7a9e5e",
+      "weight": 4
+    },
+    "crispr": {
+      "label": "CRISPR immunity",
+      "color": "#e0c341",
+      "weight": 2
+    },
+    "twitching": {
+      "label": "Twitching pili",
+      "color": "#e07b39",
+      "weight": 2
+    }
+  },
+  "column": {
+    "enabled": true,
+    "layers": [
+      {
+        "depth": 0,
+        "tempC": 8,
+        "salinity": 34,
+        "light": 0.55,
+        "nutrient": 0.3
+      },
+      {
+        "depth": 0.5,
+        "tempC": 6,
+        "salinity": 34.5,
+        "light": 0.08,
+        "nutrient": 0.5
+      },
+      {
+        "depth": 0.9,
+        "tempC": 4,
+        "salinity": 35,
+        "light": 0,
+        "nutrient": 0.9
+      },
+      {
+        "depth": 1,
+        "tempC": 3.5,
+        "salinity": 35,
+        "light": 0,
+        "nutrient": 1
+      }
+    ],
+    "thermocline": {
+      "depth": 0.45,
+      "sharpness": 0.6
+    },
+    "chemical": {
+      "peakDepth": 0.88,
+      "spread": 0.18,
+      "strength": 0.85,
+      "color": "#f2a65a"
+    }
+  },
+  "env": {
+    "day.lengthSec": 260,
+    "day.latitude": 27,
+    "day.dayOfYear": 150,
+    "diel.tempBase": 6,
+    "diel.tempAmp": 3,
+    "diel.foodFloor": 0.3,
+    "diel.q10": 2.2,
+    "diel.q10RefC": 10,
+    "diel.waterNight.0": 2,
+    "diel.waterNight.1": 6,
+    "diel.waterNight.2": 14,
+    "diel.waterDay.0": 12,
+    "diel.waterDay.1": 48,
+    "diel.waterDay.2": 58,
+    "substrate.count": 95,
+    "substrate.sizeMin": 34,
+    "substrate.sizeMax": 180,
+    "substrate.lifeMin": 110,
+    "substrate.lifeMax": 260,
+    "substrate.driftMin": 6,
+    "substrate.driftMax": 14,
+    "column.chemRate": 4.2,
+    "predator.count": 3,
+    "predator.senseRange": 150,
+    "predator.metabolism": 8,
+    "phage.greenCount": 14,
+    "phage.goldCount": 3,
+    "cell.startEnergy": 100,
+    "cell.divideThreshold": 170,
+    "respirationBase": 0.85
+  },
+  "meta": {
+    "title": "Slick on the Slope: Oil-Eaters Meet the Sulfide Seam",
+    "date": "2026-12-31",
+    "lesson": "On the Gulf of Mexico continental slope, oil from natural seeps and spills like Deepwater Horizon sinks through a water column that is also home to cold-seep sulfide plumes rising from the seafloor. Alkane-degrading bacteria (Alcanivorax, Oleispira) specialize in breaking down hydrocarbon droplets using alkane hydroxylase, a lipid-class enzyme, while nearby chemolithotrophs fix carbon from sulfide seeping up from cracks in the slope. These two very different metabolisms rarely interact directly, but they compete for the same dissolved oxygen and occupy overlapping depths when a spill's marine snow settles near a seep. This level asks you to run a hydrocarbon-degrading lineage: eat oil-dominated particles with your lipid enzyme, dodge grazers thinned by cold slope temperatures, and watch how little carbohydrate or protein is available — this is a one-resource economy, and specialization is survival.",
+    "citation": "Based on MOSSFA (Marine Oil Snow Sedimentation and Flocculent Accumulation) studies following the 2010 Deepwater Horizon spill, and natural seep studies on the Gulf of Mexico slope (e.g. Bush Hill, GC185).",
+    "difficulty": "hard",
+    "realWorldBasis": "Gulf of Mexico continental slope: Deepwater Horizon oil-snow sedimentation overlapping natural cold-seep sulfide plumes, ~150-300m depth"
+  },
+  "organisms": {
+    "cells": [
+      {
+        "id": "alcanivorax",
+        "label": "Alcanivorax borkumensis",
+        "color": "#d98c3d",
+        "genome": {
+          "enzLvl": [
+            3,
+            0,
+            1
+          ],
+          "chemoLevel": 1,
+          "antibiotic": 0,
+          "eps": 2,
+          "crispr": false,
+          "twitching": false
+        },
+        "immigrateWeight": 6
+      },
+      {
+        "id": "oleispira",
+        "label": "Oleispira antarctica",
+        "color": "#e8b45a",
+        "genome": {
+          "enzLvl": [
+            2,
+            1,
+            1
+          ],
+          "chemoLevel": 2,
+          "antibiotic": 0,
+          "eps": 1,
+          "crispr": false,
+          "twitching": true
+        },
+        "immigrateWeight": 3
+      },
+      {
+        "id": "sulfoxid",
+        "label": "Sulfide-oxidizing chemolithotroph",
+        "color": "#9fd1c7",
+        "genome": {
+          "enzLvl": [
+            0,
+            0,
+            1
+          ],
+          "chemoLevel": 1,
+          "antibiotic": 0,
+          "eps": 0,
+          "crispr": false,
+          "twitching": false,
+          "chemolithotroph": true
+        },
+        "immigrateWeight": 2
+      }
+    ]
+  },
+  "particles": {
+    "oilDroplet": {
+      "label": "Oil-snow droplet",
+      "mix": [
+        0.85,
+        0.05,
+        0.1
+      ],
+      "shape": "aggregate",
+      "weight": 8,
+      "squash": 1
+    },
+    "tarFloc": {
+      "label": "Tar-floc marine snow",
+      "mix": [
+        0.75,
+        0.15,
+        0.1
+      ],
+      "shape": "shard",
+      "weight": 4
+    },
+    "dispersantClump": {
+      "label": "Dispersant-wetted clump",
+      "mix": [
+        0.6,
+        0.2,
+        0.2
+      ],
+      "shape": "ellipse",
+      "squash": 0.6,
+      "weight": 3
+    }
+  },
+  "resources": [
+    {
+      "index": 0,
+      "label": "Hydrocarbon lipids",
+      "enzymeLabel": "Alkane hydroxylase",
+      "color": "#d98c3d"
+    },
+    {
+      "index": 1,
+      "label": "Dispersed protein residue",
+      "enzymeLabel": "Protease",
+      "color": "#c75b5b"
+    },
+    {
+      "index": 2,
+      "label": "Trace carbohydrate",
+      "enzymeLabel": "Chitinase",
+      "color": "#5bc79a"
+    }
+  ],
+  "schema": "bacteria-scenario",
+  "terrain": [
+    {
+      "at": "bottom",
+      "thickness": 220,
+      "color": "#4a3a2e",
+      "label": "Seep floor with sulfide cracks",
+      "roughness": 0.6,
+      "porosity": 0.4,
+      "poreSize": 60,
+      "featureSize": 300,
+      "spires": 0.3,
+      "spireHeight": 250,
+      "spireWidth": 70,
+      "warp": 0.2
+    }
+  ],
+  "version": 1
+}

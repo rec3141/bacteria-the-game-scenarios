@@ -1284,6 +1284,14 @@
       "file": "scenarios/daily-2026-12-30.json"
     },
     {
+      "id": "daily-2026-12-31",
+      "title": "Slick on the Slope: Oil-Eaters Meet the Sulfide Seam",
+      "date": "2026-12-31",
+      "difficulty": "hard",
+      "realWorldBasis": "Gulf of Mexico continental slope: Deepwater Horizon oil-snow sedimentation overlapping natural cold-seep sulfide plumes, ~150-300m depth",
+      "file": "scenarios/daily-2026-12-31.json"
+    },
+    {
       "id": "deepwater-horizon",
       "title": "Deepwater Horizon: the oil-eaters",
       "date": "2026-07-18",
